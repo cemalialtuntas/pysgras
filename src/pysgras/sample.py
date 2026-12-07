@@ -28,9 +28,9 @@ from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 
-__all__ = ["DOI", "ENV", "KINDS", "REAL_DEST", "SHA256", "TERMS_URL", "URL", "VERSION", "TermsNotAccepted",
-           "candidates", "info", "install", "is_complete", "kind", "manifest", "mark", "notice", "pack",
-           "path", "sha256"]
+__all__ = ["DOI", "ENV", "KINDS", "REAL_DEST", "REAL_DOI", "SHA256", "TERMS_URL", "URL", "VERSION",
+           "TermsNotAccepted", "candidates", "info", "install", "is_complete", "kind", "manifest", "mark",
+           "notice", "pack", "path", "sha256"]
 
 VERSION = "1"                     # version of the data set (not of the package)
 """Version of the sample data set (not of the package)."""
@@ -40,6 +40,8 @@ SHA256 = "7b41f9e700ddc9cabc03b72264a9c88059f7c7db684fa6d8a91464cca022a079"     
 """SHA-256 sum of the synthetic archive; a download with another sum is refused."""
 DOI = "10.5281/zenodo.24955540"   # Zenodo record of the synthetic archive
 """DOI of the Zenodo record of the synthetic archive."""
+REAL_DOI = "10.5281/zenodo.24956054"   # restricted Zenodo record of the archive with HydroGNSS extracts
+"""DOI of the restricted Zenodo record of the archive with HydroGNSS extracts (access on request)."""
 ENV = "PYSGRAS_SAMPLE"            # environment variable with the sample folder
 """Environment variable with the folder of the sample data."""
 DEFAULT_DEST = Path("data") / "sample"              # synthetic archive

@@ -39,8 +39,8 @@ pysgras sample                    # installs the synthetic sample data into data
 
 The five notebooks in `examples/` run on the sample data: 01 quick start, 02 server access and extraction, 03
 delay-Doppler maps, 04 quality screening and gridding, 05 soil-moisture maps. The synthetic sample holds
-invented values; a sample with HydroGNSS extracts is available to users who accept the ESA terms (see the User
-Manual).
+invented values (doi:10.5281/zenodo.24955540); a sample with HydroGNSS extracts is available on request to users
+who accept the ESA terms (doi:10.5281/zenodo.24956054, see the User Manual).
 
 ```python
 import pysgras

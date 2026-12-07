@@ -5,6 +5,8 @@
 ### Added
 - The synthetic sample archive is published on Zenodo (doi:10.5281/zenodo.24955540); `pysgras sample` downloads
   and checks it without further arguments (`pysgras.sample.URL`, `SHA256`, `DOI`).
+- The archive with HydroGNSS extracts is in a restricted Zenodo record (doi:10.5281/zenodo.24956054,
+  `pysgras.sample.REAL_DOI`); access on request to users who accept the ESA terms.
 - User Manual, part 1 (structure and tools). The MkDocs pages follow the order of the example notebooks in three
   parts (getting started, guide, reference). The Python API pages are generated from the docstrings with
   mkdocstrings. `tools/cli_reference.py` writes the command-line page from the `--help` text of every command

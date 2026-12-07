@@ -53,8 +53,10 @@ against the folder it is unpacked into. After unpacking every file is compared w
 
 ### Archive with HydroGNSS extracts
 
-This archive is kept in a restricted Zenodo record. Access is requested on the record page, with the statement
-that the ESA terms are accepted. After the download the archive is installed with
+This archive is kept in a restricted Zenodo record
+([doi:10.5281/zenodo.24956054](https://doi.org/10.5281/zenodo.24956054)). Access is requested on the record page
+by users with a Zenodo account, with the statement that the ESA terms are accepted. After the download the
+archive is installed with
 
 ```bash
 pysgras sample --from pysgras-sample-hydrognss-v1.zip --accept-esa-terms
