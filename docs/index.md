@@ -51,8 +51,9 @@ import paths, for example `from pysgras.grid import aggregate`.
 Please cite PySGRAS with the reference given in `CITATION.cff` of the repository. The code is kept on GitHub,
 each release is published on PyPI, and the sample data sets are archived on Zenodo.
 
-HydroGNSS data are provided by the European Space Agency (ESA). Figures and results made from HydroGNSS
-products should carry the line "Data provided by the European Space Agency (ESA)". The SMAP soil moisture of
+HydroGNSS is a Scout mission of the European Space Agency (ESA). Surrey Satellite Technology Ltd (SSTL) designed
+and built the two satellites, operates them and distributes the data to registered users. HydroGNSS data are
+owned by ESA, and figures and results made from HydroGNSS products should carry the line "Data provided by the European Space Agency (ESA)". The SMAP soil moisture of
 the examples has its own citation, given in [Sample data](sample-data.md).
 
 PySGRAS is distributed under the MIT License. Author and contact: Cemali Altuntas, Department of Geomatic

@@ -15,8 +15,8 @@ runs on either of them.
 The synthetic archive is there so that everybody can run the examples and try the package. Its values come
 from a simple model with round numbers (`tools/make_synthetic_sample.py`, fixed seed). They are not
 measurements and say nothing about the Earth or the instrument. The coasts and lakes of the model are those
-of Natural Earth (public domain). HydroGNSS data are owned by ESA and may be passed on only to users who
-accept the ESA terms of use, which is why the archive with HydroGNSS extracts is installed only after that
+of Natural Earth (public domain). HydroGNSS data are owned by ESA and distributed by SSTL to registered users.
+They may be passed on only to users who accept the ESA terms of use, which is why the archive with HydroGNSS extracts is installed only after that
 acceptance (below).
 
 ## Content
@@ -45,7 +45,8 @@ pysgras sample --from FILE.zip      # the same from a local copy of an archive
 pysgras sample --info               # where the installed sample is, its kind, version and content
 ```
 
-`pysgras sample` downloads the synthetic archive from its Zenodo record and checks it against the SHA-256 sum
+`pysgras sample` downloads the synthetic archive from its Zenodo record
+([doi:10.5281/zenodo.24955540](https://doi.org/10.5281/zenodo.24955540)) and checks it against the SHA-256 sum
 stored in the package. `--dest FOLDER` installs into another folder and `--force` installs again over a complete sample.
 An archive is checked before it is unpacked: a downloaded file against its SHA-256 sum, and every entry
 against the folder it is unpacked into. After unpacking every file is compared with the manifest.

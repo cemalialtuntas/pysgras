@@ -91,8 +91,9 @@ options, the Python API, the output files and their formats, and help for common
 
 ## Data policy
 
-No HydroGNSS data are stored in this repository. HydroGNSS data are owned by ESA and distributed to registered
-users; results made from them carry the line "Data provided by the European Space Agency (ESA)". The sample with
+No HydroGNSS data are stored in this repository. HydroGNSS is an ESA Scout mission; the satellites were designed
+and built and are operated by Surrey Satellite Technology Ltd (SSTL), which distributes the data to registered
+users. HydroGNSS data are owned by ESA; results made from them carry the line "Data provided by the European Space Agency (ESA)". The sample with
 HydroGNSS extracts is installed only after the ESA terms are accepted.
 
 ## Citation and license

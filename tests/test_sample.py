@@ -67,7 +67,7 @@ def _zip(src, root):
     return z
 
 
-def test_refusals(tmp_path):
+def test_refusals(tmp_path, monkeypatch):
     src = _folder(tmp_path)
     z = _zip(src, tmp_path)
     with pytest.raises(ValueError, match="checksum"):
@@ -88,8 +88,10 @@ def test_refusals(tmp_path):
     with pytest.raises(ValueError, match="not a PySGRAS sample"):
         sample.install(other, tmp_path / "d3")
 
-    with pytest.raises(RuntimeError, match="--from"):          # no public address yet
-        sample.install(None, tmp_path / "d4")
+    with monkeypatch.context() as m:                            # a development copy without the address
+        m.setattr(sample, "URL", "")
+        with pytest.raises(RuntimeError, match="--from"):
+            sample.install(None, tmp_path / "d4")
     with pytest.raises(FileNotFoundError):
         sample.install(tmp_path / "missing.zip", tmp_path / "d5")
 
@@ -193,3 +195,9 @@ def test_cli_asks_for_the_terms(tmp_path, monkeypatch, capsys):
     assert main(["sample", "--info"]) == 0
     out = capsys.readouterr().out
     assert "real sample" in out and "ESA" in out
+
+
+def test_published_address():
+    assert sample.URL.startswith("https://zenodo.org/records/")
+    assert sample.URL.split("?")[0].endswith(sample.ZIP_NAME)
+    assert len(sample.SHA256) == 64 and all(c in "0123456789abcdef" for c in sample.SHA256)
