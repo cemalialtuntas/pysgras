@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cemalialtuntas/pysgras/main/docs/assets/pysgras-banner-dark.svg">
-    <img src="https://raw.githubusercontent.com/cemalialtuntas/pysgras/main/docs/assets/pysgras-banner-light.svg" alt="PySGRAS: Python Spaceborne GNSS-R Analysis Software" width="640">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/pysgras-banner-dark.svg">
+    <img src="docs/assets/pysgras-banner-light.svg" alt="PySGRAS: Python Spaceborne GNSS-R Analysis Software" width="640">
   </picture>
 </p>
 

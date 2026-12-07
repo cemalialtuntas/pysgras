@@ -99,6 +99,8 @@
   the command page and the web manual, the five notebooks on the synthetic sample once its address is set;
   the web manual on GitHub Pages; releases from a tag `vX.Y.Z` (tests, package, PDF manual, PyPI, GitHub
   release), with a rehearsal on TestPyPI when started by hand.
+- README images linked inside the repository (shown by GitHub also while the repository is private); the PyPI
+  description gets their full addresses when the package is built. Logo and favicon in the web manual.
 - PDF manual: line breaks inside long inline code (paths, addresses, long names), column widths of every
   table from the Markdown source, links to other pages as plain text.
 - `pysgras calib` names the paths that do not exist instead of ending with an error trace.

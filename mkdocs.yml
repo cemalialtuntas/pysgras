@@ -5,6 +5,8 @@ repo_url: https://github.com/cemalialtuntas/pysgras
 copyright: Cemali Altuntas, Yildiz Technical University. Code under the MIT License.
 theme:
   name: material
+  logo: assets/pysgras-logo.svg
+  favicon: assets/pysgras-logo.png
   features:
     - navigation.sections
     - navigation.indexes

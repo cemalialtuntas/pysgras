@@ -1,12 +1,11 @@
 [build-system]
-requires = ["hatchling>=1.21"]
+requires = ["hatchling>=1.21", "hatch-fancy-pypi-readme>=24.1"]
 build-backend = "hatchling.build"
 
 [project]
 name = "pysgras"
-dynamic = ["version"]
+dynamic = ["version", "readme"]
 description = "PySGRAS: Python toolkit for spaceborne GNSS-R data analysis (HydroGNSS)"
-readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Cemali Altuntas", email = "cemali@yildiz.edu.tr" }]
 requires-python = ">=3.10"
@@ -54,6 +53,18 @@ Repository = "https://github.com/cemalialtuntas/pysgras"
 Documentation = "https://cemalialtuntas.github.io/pysgras/"
 Changelog = "https://github.com/cemalialtuntas/pysgras/blob/main/CHANGELOG.md"
 Issues = "https://github.com/cemalialtuntas/pysgras/issues"
+
+# The README links its images with paths inside the repository (shown by GitHub, also while private); the
+# description on PyPI gets the same images through their raw.githubusercontent.com addresses.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "README.md"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(src|srcset)="docs/'
+replacement = '\1="https://raw.githubusercontent.com/cemalialtuntas/pysgras/main/docs/'
 
 [tool.hatch.version]
 path = "src/pysgras/__init__.py"
