@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pysgras"
+dynamic = ["version"]
+description = "PySGRAS: Python toolkit for spaceborne GNSS-R data analysis (HydroGNSS)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Cemali Altuntas", email = "cemali@yildiz.edu.tr" }]
+requires-python = ">=3.10"
+keywords = ["GNSS-R", "GNSS reflectometry", "HydroGNSS", "remote sensing", "delay-Doppler map", "soil moisture"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "pyarrow>=14",
+    "netCDF4>=1.6",
+    "h5py>=3.9",
+    "pyproj>=3.5",
+    "paramiko>=3.4",
+    "pyyaml>=6.0",
+    "xarray>=2023.1",
+    "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+geo = ["shapely>=2.0", "rasterio>=1.3"]
+plot = ["matplotlib>=3.7", "cartopy>=0.22"]
+reference = ["earthaccess>=0.9", "cdsapi>=0.7.2"]
+docs = ["mkdocs>=1.6,<2", "mkdocs-material>=9.5", "mkdocstrings[python]>=0.26", "pymdown-extensions>=10,<12"]
+dev = ["pytest>=7.4", "pytest-cov>=4.1", "ruff>=0.4", "shapely>=2.0", "rasterio>=1.3", "matplotlib>=3.7",
+       "cartopy>=0.22", "nbformat>=5.9", "nbconvert>=7.0", "ipykernel>=6.0"]
+all = ["pysgras[geo,plot,reference]"]
+
+[project.scripts]
+pysgras = "pysgras.cli:main"
+
+[project.urls]
+Repository = "https://github.com/cemalialtuntas/pysgras"
+Documentation = "https://cemalialtuntas.github.io/pysgras/"
+Changelog = "https://github.com/cemalialtuntas/pysgras/blob/main/CHANGELOG.md"
+Issues = "https://github.com/cemalialtuntas/pysgras/issues"
+
+[tool.hatch.version]
+path = "src/pysgras/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pysgras"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
+
+[tool.coverage.run]
+source = ["pysgras"]
+omit = ["*/pysgras/__main__.py"]
+
+[tool.coverage.report]
+fail_under = 80
+exclude_also = ["if __name__ == .__main__.:", "raise NotImplementedError"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["realdata: needs local HydroGNSS files (L1 in data/raw, L2 samples in data/samples; skipped otherwise)"]

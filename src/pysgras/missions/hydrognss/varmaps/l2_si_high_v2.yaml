@@ -1,0 +1,30 @@
+# Variable map: HydroGNSS L2OP_SI.nc (IEEC surface inundation), 25 Hz coherent part -> l2_si_high table.
+# Checked on L2OP_SI 4.0.1.0 (HG1 2026-08-01 H06, 2026-10-01 H00): positions valid, coherent quality flag added.
+# Water flag and probability can be empty (length 0 or scalar) in tracks that have positions.
+product: SI
+table: l2_si_high
+version: v2
+track_group_regex: "^[0-9]{6}$"
+group: High_Resolution
+time: {var: Time_CoherentInt, units: datenum}
+lat: Latitudes_CoherentInt
+lon: Longitudes_CoherentInt
+track_attrs:
+  prn: {attr: PRN}
+  gnss_system: {attr: GNSSConstellation, codes: {0: GPS, 1: GLONASS, 2: Galileo, 3: BDS, 4: SBAS}}
+vars:
+  water_flag: {var: WaterFlagCoherent, dtype: boolean, missing: [9999]}
+  water_prob: {var: WaterProbabilityCoherent, dtype: float32, missing: [9999.0]}
+  si_bad: {var: SIOverallQualityFlagsCoherent, dtype: boolean, missing: [9999]}   # 1 = bad
+optional: []
+bits: {}
+derived:
+  water_good: {mask: water_flag, where_false: si_bad}
+empty_if_all_missing: [water_flag, water_prob]
+warnings: []
+version_attr: L2OP_SI_ProcessorVersion
+l1_version_attrs: [L1Merge_ProcessorVersion]
+sat_attrs: [SourceNumber]
+granule_id_attrs: [FileIDCode, DataTag]
+granule_attrs: [L2OP_SI_ProcessorName, L2OP_SI_ProcessorVersion, L2OP_SI_RFModelVersion, L1Merge_ProcessorVersion,
+                L1B_CC_ProcessorVersion, FirstTimeStamp, LastTimeStamp, L2OP_SI_date_created]

@@ -1,0 +1,40 @@
+case,mode,granule_id,version,file_mb,aoi,aoi_deg,repeat,seconds,n_points,n_items,tracks_total,tracks_candidate,tracks_used,tracks_skipped_index,requests,mb_read,status,message
+local_index,full,HG1_L1_20260801_H06,1.4.4.1,497.7,,,1,0.257,,229,,,,,,,done,
+local_index,full,HG1_L1_20260801_H06,1.4.4.1,497.7,,,2,0.261,,229,,,,,,,done,
+local_index,full,HG1_L1_20260801_H06,1.4.4.1,497.7,,,3,0.241,,229,,,,,,,done,
+local_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,box10,10.0,1,0.145,1760,,229,229,4,0,,,done,
+local_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,box10,10.0,1,0.143,1760,,229,229,4,224,,,done,
+local_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,box10,10.0,2,0.294,1760,,229,229,4,224,,,done,
+local_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,box10,10.0,2,0.293,1760,,229,229,4,0,,,done,
+local_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,box10,10.0,3,0.298,1760,,229,229,4,0,,,done,
+local_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,box10,10.0,3,0.19,1760,,229,229,4,224,,,done,
+local_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,box40,40.0,1,0.384,16322,,229,229,14,0,,,done,
+local_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,box40,40.0,1,0.342,16322,,229,229,14,215,,,done,
+local_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,box40,40.0,2,0.311,16322,,229,229,14,215,,,done,
+local_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,box40,40.0,2,0.361,16322,,229,229,14,0,,,done,
+local_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,box40,40.0,3,0.338,16322,,229,229,14,0,,,done,
+local_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,box40,40.0,3,0.302,16322,,229,229,14,215,,,done,
+local_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,global,360.0,1,4.232,262306,,229,229,229,0,,,done,
+local_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,global,360.0,1,4.292,262306,,229,229,229,0,,,done,
+local_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,global,360.0,2,4.301,262306,,229,229,229,0,,,done,
+local_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,global,360.0,2,4.199,262306,,229,229,229,0,,,done,
+local_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,global,360.0,3,4.28,262306,,229,229,229,0,,,done,
+local_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,global,360.0,3,4.258,262306,,229,229,229,0,,,done,
+query,index,all,,,box10,10.0,1,6.605,,1553,,,,,,,done,index_files=1179 granules_hit=433
+query,index,all,,,box10,10.0,2,6.635,,1553,,,,,,,done,index_files=1179 granules_hit=433
+query,index,all,,,box10,10.0,3,9.501,,1553,,,,,,,done,index_files=1179 granules_hit=433
+query,index,all,,,box40,40.0,1,7.512,,10047,,,,,,,done,index_files=1179 granules_hit=587
+query,index,all,,,box40,40.0,2,7.509,,10047,,,,,,,done,index_files=1179 granules_hit=587
+query,index,all,,,box40,40.0,3,8.118,,10047,,,,,,,done,index_files=1179 granules_hit=587
+query,index,all,,,global,360.0,1,14.754,,220783,,,,,,,done,index_files=1179 granules_hit=1179
+query,index,all,,,global,360.0,2,8.092,,220783,,,,,,,done,index_files=1179 granules_hit=1179
+query,index,all,,,global,360.0,3,8.261,,220783,,,,,,,done,index_files=1179 granules_hit=1179
+remote_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,box10,10.0,1,103.859,1760,,229,229,4,0,621,81.4,done,connect_s=1.0
+remote_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,box10,10.0,1,17.525,1760,,229,229,4,224,96,12.58,done,index=complete connect_s=1.0
+remote_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,box40,40.0,1,126.798,16322,,229,229,14,0,769,100.79,done,connect_s=1.0
+remote_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,box40,40.0,1,45.677,16322,,229,229,14,215,273,35.78,done,index=complete connect_s=1.0
+remote_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,global,360.0,1,495.681,262306,,229,229,229,0,2820,369.92,done,connect_s=1.0
+remote_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,global,360.0,1,466.491,262306,,229,229,229,0,2820,369.92,done,index=complete connect_s=1.0
+download,full,HG1_L1_20260801_H06,,497.7,,,1,132.749,,,,,,,,497.72,done,MB_per_s=3.75 connect_s=1.0
+remote_ddm,k1,HG1_L1_20260801_H06,,,,,1,39.967,,1,,,,,230,31.59,done,track=114 channel=0 ddm_file_mb=503.4 connect_s=1.0
+remote_ddm,k5,HG1_L1_20260801_H06,,,,,1,40.058,,5,,,,,230,31.59,done,track=114 channel=0 ddm_file_mb=503.4 connect_s=1.0

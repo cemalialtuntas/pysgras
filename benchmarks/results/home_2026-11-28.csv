@@ -1,0 +1,106 @@
+case,mode,granule_id,version,file_mb,aoi,aoi_deg,repeat,seconds,n_points,n_items,tracks_total,tracks_candidate,tracks_used,tracks_skipped_index,requests,mb_read,status,message
+local_index,full,HG1_L1_20260615_H06,1.4.3.2,387.2,,,1,0.492,,189,,,,,,,done,
+local_index,full,HG1_L1_20260615_H06,1.4.3.2,387.2,,,2,0.519,,189,,,,,,,done,
+local_index,full,HG1_L1_20260615_H06,1.4.3.2,387.2,,,3,0.367,,189,,,,,,,done,
+local_read,noindex,HG1_L1_20260615_H06,1.4.3.2,387.2,box2,2.0,1,0.169,112,,189,189,1,0,,,done,
+local_read,index,HG1_L1_20260615_H06,1.4.3.2,387.2,box2,2.0,1,0.087,112,,189,189,1,188,,,done,
+local_read,index,HG1_L1_20260615_H06,1.4.3.2,387.2,box2,2.0,2,0.073,112,,189,189,1,188,,,done,
+local_read,noindex,HG1_L1_20260615_H06,1.4.3.2,387.2,box2,2.0,2,0.136,112,,189,189,1,0,,,done,
+local_read,noindex,HG1_L1_20260615_H06,1.4.3.2,387.2,box2,2.0,3,0.146,112,,189,189,1,0,,,done,
+local_read,index,HG1_L1_20260615_H06,1.4.3.2,387.2,box2,2.0,3,0.064,112,,189,189,1,188,,,done,
+local_read,noindex,HG1_L1_20260615_H06,1.4.3.2,387.2,box10,10.0,1,0.208,636,,189,189,4,0,,,done,
+local_read,index,HG1_L1_20260615_H06,1.4.3.2,387.2,box10,10.0,1,0.153,636,,189,189,4,185,,,done,
+local_read,index,HG1_L1_20260615_H06,1.4.3.2,387.2,box10,10.0,2,0.134,636,,189,189,4,185,,,done,
+local_read,noindex,HG1_L1_20260615_H06,1.4.3.2,387.2,box10,10.0,2,0.196,636,,189,189,4,0,,,done,
+local_read,noindex,HG1_L1_20260615_H06,1.4.3.2,387.2,box10,10.0,3,0.113,636,,189,189,4,0,,,done,
+local_read,index,HG1_L1_20260615_H06,1.4.3.2,387.2,box10,10.0,3,0.137,636,,189,189,4,185,,,done,
+local_read,noindex,HG1_L1_20260615_H06,1.4.3.2,387.2,box20,20.0,1,0.469,3008,,189,189,8,0,,,done,
+local_read,index,HG1_L1_20260615_H06,1.4.3.2,387.2,box20,20.0,1,0.385,3008,,189,189,8,181,,,done,
+local_read,index,HG1_L1_20260615_H06,1.4.3.2,387.2,box20,20.0,2,0.634,3008,,189,189,8,181,,,done,
+local_read,noindex,HG1_L1_20260615_H06,1.4.3.2,387.2,box20,20.0,2,0.446,3008,,189,189,8,0,,,done,
+local_read,noindex,HG1_L1_20260615_H06,1.4.3.2,387.2,box20,20.0,3,0.416,3008,,189,189,8,0,,,done,
+local_read,index,HG1_L1_20260615_H06,1.4.3.2,387.2,box20,20.0,3,0.351,3008,,189,189,8,181,,,done,
+local_read,noindex,HG1_L1_20260615_H06,1.4.3.2,387.2,box40,40.0,1,0.756,10510,,189,189,17,0,,,done,
+local_read,index,HG1_L1_20260615_H06,1.4.3.2,387.2,box40,40.0,1,0.69,10510,,189,189,17,172,,,done,
+local_read,index,HG1_L1_20260615_H06,1.4.3.2,387.2,box40,40.0,2,0.683,10510,,189,189,17,172,,,done,
+local_read,noindex,HG1_L1_20260615_H06,1.4.3.2,387.2,box40,40.0,2,0.763,10510,,189,189,17,0,,,done,
+local_read,noindex,HG1_L1_20260615_H06,1.4.3.2,387.2,box40,40.0,3,0.765,10510,,189,189,17,0,,,done,
+local_read,index,HG1_L1_20260615_H06,1.4.3.2,387.2,box40,40.0,3,0.696,10510,,189,189,17,172,,,done,
+local_read,noindex,HG1_L1_20260615_H06,1.4.3.2,387.2,global,360.0,1,7.769,286926,,189,189,189,0,,,done,
+local_read,index,HG1_L1_20260615_H06,1.4.3.2,387.2,global,360.0,1,8.578,286926,,189,189,189,0,,,done,
+local_read,index,HG1_L1_20260615_H06,1.4.3.2,387.2,global,360.0,2,8.363,286926,,189,189,189,0,,,done,
+local_read,noindex,HG1_L1_20260615_H06,1.4.3.2,387.2,global,360.0,2,8.347,286926,,189,189,189,0,,,done,
+local_read,noindex,HG1_L1_20260615_H06,1.4.3.2,387.2,global,360.0,3,8.188,286926,,189,189,189,0,,,done,
+local_read,index,HG1_L1_20260615_H06,1.4.3.2,387.2,global,360.0,3,7.986,286926,,189,189,189,0,,,done,
+local_index,full,HG1_L1_20260801_H06,1.4.4.1,497.7,,,1,0.477,,229,,,,,,,done,
+local_index,full,HG1_L1_20260801_H06,1.4.4.1,497.7,,,2,0.493,,229,,,,,,,done,
+local_index,full,HG1_L1_20260801_H06,1.4.4.1,497.7,,,3,0.491,,229,,,,,,,done,
+local_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,box2,2.0,1,0.126,0,,229,229,0,0,,,done,
+local_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,box2,2.0,1,0.024,0,,229,229,0,228,,,done,
+local_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,box2,2.0,2,0.015,0,,229,229,0,228,,,done,
+local_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,box2,2.0,2,0.126,0,,229,229,0,0,,,done,
+local_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,box2,2.0,3,0.104,0,,229,229,0,0,,,done,
+local_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,box2,2.0,3,0.023,0,,229,229,0,228,,,done,
+local_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,box10,10.0,1,0.349,1760,,229,229,4,0,,,done,
+local_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,box10,10.0,1,0.11,1760,,229,229,4,224,,,done,
+local_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,box10,10.0,2,0.192,1760,,229,229,4,224,,,done,
+local_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,box10,10.0,2,0.206,1760,,229,229,4,0,,,done,
+local_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,box10,10.0,3,0.347,1760,,229,229,4,0,,,done,
+local_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,box10,10.0,3,0.201,1760,,229,229,4,224,,,done,
+local_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,box20,20.0,1,0.404,5144,,229,229,5,0,,,done,
+local_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,box20,20.0,1,0.251,5144,,229,229,5,223,,,done,
+local_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,box20,20.0,2,0.265,5144,,229,229,5,223,,,done,
+local_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,box20,20.0,2,0.403,5144,,229,229,5,0,,,done,
+local_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,box20,20.0,3,0.348,5144,,229,229,5,0,,,done,
+local_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,box20,20.0,3,0.292,5144,,229,229,5,223,,,done,
+local_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,box40,40.0,1,0.767,16322,,229,229,14,0,,,done,
+local_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,box40,40.0,1,0.73,16322,,229,229,14,215,,,done,
+local_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,box40,40.0,2,0.675,16322,,229,229,14,215,,,done,
+local_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,box40,40.0,2,0.806,16322,,229,229,14,0,,,done,
+local_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,box40,40.0,3,0.822,16322,,229,229,14,0,,,done,
+local_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,box40,40.0,3,0.666,16322,,229,229,14,215,,,done,
+local_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,global,360.0,1,9.244,262306,,229,229,229,0,,,done,
+local_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,global,360.0,1,10.001,262306,,229,229,229,0,,,done,
+local_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,global,360.0,2,9.497,262306,,229,229,229,0,,,done,
+local_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,global,360.0,2,9.362,262306,,229,229,229,0,,,done,
+local_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,global,360.0,3,9.111,262306,,229,229,229,0,,,done,
+local_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,global,360.0,3,9.131,262306,,229,229,229,0,,,done,
+query,index,all,,,box2,2.0,1,14.106,,271,,,,,,,done,index_files=1179 granules_hit=166
+query,index,all,,,box2,2.0,2,13.889,,271,,,,,,,done,index_files=1179 granules_hit=166
+query,index,all,,,box2,2.0,3,14.037,,271,,,,,,,done,index_files=1179 granules_hit=166
+query,index,all,,,box10,10.0,1,14.521,,1553,,,,,,,done,index_files=1179 granules_hit=433
+query,index,all,,,box10,10.0,2,12.478,,1553,,,,,,,done,index_files=1179 granules_hit=433
+query,index,all,,,box10,10.0,3,6.798,,1553,,,,,,,done,index_files=1179 granules_hit=433
+query,index,all,,,box20,20.0,1,13.728,,3654,,,,,,,done,index_files=1179 granules_hit=579
+query,index,all,,,box20,20.0,2,15.509,,3654,,,,,,,done,index_files=1179 granules_hit=579
+query,index,all,,,box20,20.0,3,15.823,,3654,,,,,,,done,index_files=1179 granules_hit=579
+query,index,all,,,box40,40.0,1,17.435,,10047,,,,,,,done,index_files=1179 granules_hit=587
+query,index,all,,,box40,40.0,2,17.8,,10047,,,,,,,done,index_files=1179 granules_hit=587
+query,index,all,,,box40,40.0,3,17.166,,10047,,,,,,,done,index_files=1179 granules_hit=587
+query,index,all,,,global,360.0,1,18.416,,220783,,,,,,,done,index_files=1179 granules_hit=1179
+query,index,all,,,global,360.0,2,17.689,,220783,,,,,,,done,index_files=1179 granules_hit=1179
+query,index,all,,,global,360.0,3,17.766,,220783,,,,,,,done,index_files=1179 granules_hit=1179
+remote_read,noindex,HG1_L1_20260615_H06,1.4.3.2,387.2,box2,2.0,1,127.381,112,,189,189,1,0,440,57.67,done,
+remote_read,index,HG1_L1_20260615_H06,1.4.3.2,387.2,box2,2.0,1,6.744,112,,189,189,1,188,24,3.15,done,index=complete
+remote_read,noindex,HG1_L1_20260615_H06,1.4.3.2,387.2,box10,10.0,1,109.966,636,,189,189,4,0,461,60.42,done,
+remote_read,index,HG1_L1_20260615_H06,1.4.3.2,387.2,box10,10.0,1,14.745,636,,189,189,4,185,55,7.21,done,index=complete
+remote_read,noindex,HG1_L1_20260615_H06,1.4.3.2,387.2,box20,20.0,1,143.172,3008,,189,189,8,0,514,67.37,done,
+remote_read,index,HG1_L1_20260615_H06,1.4.3.2,387.2,box20,20.0,1,29.992,3008,,189,189,8,181,117,15.34,done,index=complete
+remote_read,noindex,HG1_L1_20260615_H06,1.4.3.2,387.2,box40,40.0,1,157.214,10510,,189,189,17,0,594,77.86,done,
+remote_read,index,HG1_L1_20260615_H06,1.4.3.2,387.2,box40,40.0,1,55.477,10510,,189,189,17,172,219,28.7,done,index=complete
+remote_read,noindex,HG1_L1_20260615_H06,1.4.3.2,387.2,global,360.0,1,568.159,286926,,189,189,189,0,2194,288.15,done,
+remote_read,index,HG1_L1_20260615_H06,1.4.3.2,387.2,global,360.0,1,554.714,286926,,189,189,189,0,2194,288.15,done,index=complete
+download,full,HG1_L1_20260615_H06,,387.2,,,1,878.458,,,,,,,,387.24,done,MB_per_s=0.44
+remote_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,box2,2.0,1,117.924,0,,229,229,0,0,552,72.35,done,
+remote_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,box2,2.0,1,4.225,0,,229,229,0,228,16,2.1,done,index=complete
+remote_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,box10,10.0,1,201.485,1760,,229,229,4,0,621,81.4,done,
+remote_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,box10,10.0,1,27.234,1760,,229,229,4,224,96,12.58,done,index=complete
+remote_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,box20,20.0,1,184.782,5144,,229,229,5,0,636,83.36,done,
+remote_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,box20,20.0,1,33.95,5144,,229,229,5,223,114,14.94,done,index=complete
+remote_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,box40,40.0,1,215.701,16322,,229,229,14,0,769,100.79,done,
+remote_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,box40,40.0,1,84.074,16322,,229,229,14,215,273,35.78,done,index=complete
+remote_read,noindex,HG1_L1_20260801_H06,1.4.4.1,497.7,global,360.0,1,731.567,262306,,229,229,229,0,2808,368.35,done,
+remote_read,index,HG1_L1_20260801_H06,1.4.4.1,497.7,global,360.0,1,748.604,262306,,229,229,229,0,2808,368.35,done,index=complete
+download,full,HG1_L1_20260801_H06,,497.7,,,1,1846.983,,,,,,,,497.72,done,MB_per_s=0.27
+remote_ddm,k1,HG1_L1_20260801_H06,,,,,1,80.128,,0,,,,,226,29.76,done,track=114 channel=0 ddm_file_mb=503.4
+remote_ddm,k5,HG1_L1_20260801_H06,,,,,1,61.625,,0,,,,,226,29.76,done,track=114 channel=0 ddm_file_mb=503.4

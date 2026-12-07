@@ -1,0 +1,86 @@
+site_name: PySGRAS User Manual
+site_description: Python toolkit for spaceborne GNSS-R data analysis (HydroGNSS)
+site_author: Cemali Altuntas
+repo_url: https://github.com/cemalialtuntas/pysgras
+copyright: Cemali Altuntas, Yildiz Technical University. Code under the MIT License.
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - toc.follow
+    - content.code.copy
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            show_source: false
+            show_root_heading: true
+            show_root_full_path: true
+            show_submodules: false
+            show_signature_annotations: true
+            separate_signature: true
+            members_order: source
+            filters: public
+            heading_level: 2
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+nav:
+  - Introduction: index.md
+  - Getting started:
+      - Installation: installation.md
+      - Sample data: sample-data.md
+      - Configuration: configuration.md
+      - Workflow overview: workflow.md
+  - Guide:
+      - Quick start: quick-start.md
+      - Server access and extraction:
+          - access.md
+          - Track index and passes: track-index.md
+          - Local mirror and offline use: mirror.md
+          - Level 2 and Level 3 products: l2-l3.md
+      - Delay-Doppler maps: ddm.md
+      - Quality screening and gridding: quality-gridding.md
+      - Soil-moisture maps and reference data:
+          - soil-moisture.md
+          - Reference data: reference-data.md
+          - Time series and comparisons: analysis.md
+  - Reference:
+      - Command line: cli.md
+      - Python API:
+          - api/index.md
+          - pysgras: api/pysgras.md
+          - pysgras.sample: api/sample.md
+          - pysgras.config: api/config.md
+          - pysgras.access: api/access.md
+          - pysgras.missions.hydrognss: api/hydrognss.md
+          - pysgras.pipeline: api/pipeline.md
+          - pysgras.filters: api/filters.md
+          - pysgras.grid: api/grid.md
+          - pysgras.analysis: api/analysis.md
+          - pysgras.plot: api/plot.md
+          - pysgras.reference: api/reference.md
+          - pysgras.ancillary: api/ancillary.md
+          - pysgras.testing: api/testing.md
+      - Outputs: outputs.md
+      - Canonical schema: schema.md
+      - HydroGNSS product notes: hydrognss.md
+      - Benchmarks: benchmarks.md
+      - Architecture: architecture.md
+      - Troubleshooting: troubleshooting.md
+      - Development: development.md
+      - Changelog: changelog.md

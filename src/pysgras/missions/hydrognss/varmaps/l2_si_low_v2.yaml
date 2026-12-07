@@ -1,0 +1,35 @@
+# Variable map: HydroGNSS L2OP_SI.nc (IEEC surface inundation), 1 Hz incoherent part -> l2_si_low table.
+# Checked on L2OP_SI 4.0.1.0 (RF model 4.0; HG1 2026-08-01 H06, 2026-10-01 H00). No DDMPeakQualityFlags.
+# Structure: track groups, each with subgroups Low_Resolution (1 Hz) and High_Resolution (25 Hz).
+# Fill value 9999 for water flag, probability and quality flags (no retrieval).
+product: SI
+table: l2_si_low
+version: v2
+track_group_regex: "^[0-9]{6}$"
+group: Low_Resolution
+time: {var: IntegrationMidPointTime, units: datenum}
+lat: SpecularPointLat
+lon: SpecularPointLon
+track_attrs:
+  prn: {attr: PRN}
+  gnss_system: {attr: GNSSConstellation, codes: {0: GPS, 1: GLONASS, 2: Galileo, 3: BDS, 4: SBAS}}
+vars:
+  water_flag: {var: WaterFlagIncoherent, dtype: boolean, missing: [9999]}        # True = water
+  water_prob: {var: WaterProbabilityIncoherent, dtype: float32, missing: [9999.0]}
+  psr_peak_offset: {var: DDMPeakOffsetDistance, dtype: Int16}                    # pixels (as L1 column)
+  si_bad: {var: SIOverallQualityFlags, dtype: boolean, missing: [9999]}          # 1 = bad
+optional: []
+bits: {}
+derived:
+  water_good: {mask: water_flag, where_false: si_bad}    # water flag where the quality flag is good
+empty_if_all_missing: [water_flag, water_prob]
+warnings: []
+version_attr: L2OP_SI_ProcessorVersion
+l1_version_attrs: [L1Merge_ProcessorVersion]
+sat_attrs: [SourceNumber]
+granule_id_attrs: [FileIDCode, DataTag]
+granule_attrs: [L2OP_SI_ProcessorName, L2OP_SI_ProcessorVersion, L2OP_SI_RFModelVersion, L1Merge_ProcessorVersion,
+                L1a_ProcessorVersion, L1b_ProcessorVersion, L1B_CX_ProcessorVersion, L1B_CC_ProcessorVersion,
+                L1B_PX_ProcessorVersion, LowSNRThreshold, VeryLowSNRThreshold, LowAGSPThreshold,
+                HighNoiseKurtosisThreshold, HighIncidenceAngleThreshold, FirstTimeStamp, LastTimeStamp,
+                L2OP_SI_date_created]

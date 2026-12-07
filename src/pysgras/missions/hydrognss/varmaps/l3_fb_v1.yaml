@@ -1,0 +1,31 @@
+# Variable map: HydroGNSS L3OP-FB.nc (IFAC forest biomass, monthly file over a rolling 6-month window,
+# both satellites) -> xarray Dataset. Checked on L3_OP_v.2.0 (2026-08) and v.2.1 (2026-10). EASE-Grid 2.0
+# global 25 km, 584 x 1388, row 0 at the north (lat/lon in group Coordinates). The flags are NOT the L2 FB
+# codes: Quality_Flag 0-3 exists on every cell with AGB and follows the number of averaged specular points
+# (median SPcount 76-84, 56-58, 13-14, 2 for 0, 1, 2, 3; 2026-08 and 2026-10), and the file descriptions
+# still use the v1.6 wording. Flags are kept numeric without labels (notes 09 A59). LandCover is in group Auxiliary
+# (at the root in the 2026-05 file); SPcount = number of specular points averaged per cell.
+product: FB
+kind: grid
+version: v1
+grid: ease2-25km
+dims: [row, col]
+coords2d: {lat: Coordinates/Latitudes, lon: Coordinates/Longitudes}
+vars:
+  agb: {var: L3/AGB}                                              # t/ha
+  sp_count: {var: [Auxiliary/SPcount, SPcount]}
+  land_cover: {var: [Auxiliary/LandCover, LandCover]}             # CCI class (cell mean, not integer)
+  quality: {var: Flags/Quality_Flag}             # 0-3, meaning undocumented (see header)
+  accuracy: {var: Flags/Accuracy_Flag}           # 0-2, meaning undocumented
+  uncertainty: {var: Flags/Uncertainty_Flag}     # 0-4, meaning undocumented
+fields: {}
+derived: {}
+optional: [sp_count]
+warnings:
+  - "L3OP-FB: flag codes are undocumented (not the L2 FB codes); Quality_Flag follows SPcount"
+version_attr: L3_ProcessorVersion
+l1_version_attrs: []
+sat_attrs: []
+time_attrs: [FirstTimeStamp, LastTimeStamp]
+granule_attrs: [L2_ProcessorName, L2_ProcessorVersion, L3_ProcessorVersion, L3_ProcessorCreator, GridResolution,
+                TimeResolution, FirstTimeStamp, LastTimeStamp, Product_creation_time]

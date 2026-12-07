@@ -1,0 +1,40 @@
+# Variable map: HydroGNSS L3OP-FT.nc (FMI freeze/thaw, daily file over a 3-day input window, both
+# satellites) -> xarray Dataset. Checked on v6.2.0 (2026-08-01, 2026-10-02). EASE-Grid 2.0 North
+# (EPSG:6931), 720 x 720 cells of 25 km, dims (y, x), x and y in metres; fill 255 in an attribute
+# named fill_value (not _FillValue). QualityFlag bits eddccbba (FTATBD31 Table 8): a = bit 0, bb = bits
+# 1-2, cc = bits 3-4, dd = bits 5-6, e = bit 7; field meanings in the ATBD.
+product: FT
+kind: grid
+version: v1
+crs: "EPSG:6931"
+dims: [y, x]
+coords: {x: x, y: y}
+time: {var: date, units: datenum}
+vars:
+  ft_state: {var: FreezeThawState, codes: {1: thaw, 2: reserved, 3: frozen}, missing: [255]}
+  ft_state_l5: {var: FreezeThawStateChannelL5E5, codes: {1: thaw, 2: reserved, 3: frozen}, missing: [255]}
+  days_since_obs: {var: dnum, missing: [255]}
+  days_since_obs_l5: {var: dnumChannelL5E5, missing: [255]}
+  quality_flag: {var: QualityFlag, missing: [255]}
+  quality_flag_l5: {var: QualityFlagChannelL5E5, missing: [255]}
+fields:              # unsigned bit fields: name: [source, first bit, number of bits]
+  qf_a: [quality_flag, 0, 1]
+  qf_b: [quality_flag, 1, 2]
+  qf_c: [quality_flag, 3, 2]
+  qf_d: [quality_flag, 5, 2]
+  qf_e: [quality_flag, 7, 1]
+  qf_a_l5: [quality_flag_l5, 0, 1]
+  qf_b_l5: [quality_flag_l5, 1, 2]
+  qf_c_l5: [quality_flag_l5, 3, 2]
+  qf_d_l5: [quality_flag_l5, 5, 2]
+  qf_e_l5: [quality_flag_l5, 7, 1]
+optional: []
+warnings: []
+version_attr: "L3 ProcessorVersion"
+l1_version_attrs: ["L1Merge ProcessorVersion"]
+sat_attrs: [Satellites]
+time_attrs: [InputStartDataset, InputEndDataset]
+granule_attrs: ["L3 ProcessorName", "L3 ProcessorVersion", "L3 ProcessorCreator", "L1Merge ProcessorVersion",
+                "L1a ProcessorVersion", "L1b ProcessorVersion", "Grid Resolution", "Projection Type",
+                InputStartDataset, InputEndDataset, "Product creation time", Satellites,
+                "Auxiliary air temperature dataset"]

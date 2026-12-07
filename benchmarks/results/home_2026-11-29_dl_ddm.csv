@@ -1,0 +1,5 @@
+case,mode,granule_id,version,file_mb,aoi,aoi_deg,repeat,seconds,n_points,n_items,tracks_total,tracks_candidate,tracks_used,tracks_skipped_index,requests,mb_read,status,message
+download,full,HG1_L1_20260615_H06,,387.2,,,1,609.659,,,,,,,,387.24,done,MB_per_s=0.64 connect_s=1.0
+download,full,HG1_L1_20260801_H06,,497.7,,,1,388.356,,,,,,,,497.72,done,MB_per_s=1.28 connect_s=1.0
+remote_ddm,k1,HG1_L1_20260801_H06,,,,,1,39.924,,1,,,,,230,31.59,done,track=114 channel=0 ddm_file_mb=503.4 connect_s=1.0
+remote_ddm,k5,HG1_L1_20260801_H06,,,,,1,39.894,,5,,,,,230,31.59,done,track=114 channel=0 ddm_file_mb=503.4 connect_s=1.0

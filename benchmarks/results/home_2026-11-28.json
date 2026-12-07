@@ -1,0 +1,43 @@
+{
+  "utc": "2026-11-28T19:08:53+00:00",
+  "pysgras": "0.1.0",
+  "python": "3.12.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "cpu_count": 20,
+  "h5py": "3.16.0",
+  "hdf5": "2.0.0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyarrow": "26.0.1",
+  "sftp_host": "sftp.hydrognss.org",
+  "sftp_request_kb": 64,
+  "block_kb": 128,
+  "max_blocks": 512,
+  "center": [
+    75.0,
+    20.0
+  ],
+  "sizes": [
+    2.0,
+    10.0,
+    20.0,
+    40.0
+  ],
+  "repeat": 3,
+  "repeat_remote": 1,
+  "cases": [
+    "local",
+    "query",
+    "remote",
+    "download",
+    "ddm"
+  ],
+  "index_dir": "data/index",
+  "remote_granules": [
+    "HG1_L1_20260615_H06",
+    "HG1_L1_20260801_H06"
+  ],
+  "rtt_ms": 74.5
+}

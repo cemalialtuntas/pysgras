@@ -1,0 +1,33 @@
+# Variable map: HydroGNSS L2OP-FB.nc (IFAC forest biomass) v.2.0 and v.2.1 -> l2_fb table.
+# Checked on HG1 2026-08-01 H06 (v.2.0) and 2026-10-01 H00 (v.2.1). Flags are codes (file descriptions).
+# Uncertainty_Flag value 3 is seen but not described (label code_3).
+product: FB
+table: l2_fb
+track_group_regex: "^[0-9]{6}$"
+group: ""
+time: {var: IntegrationMidPointTime, units: datenum}
+lat: SpecularPointLatitudes
+lon: SpecularPointLongitudes
+track_attrs: {}
+version: v2
+vars:
+  agb: {var: AGB, dtype: float32}                                   # t/ha, 0-600
+  land_cover: {var: LandCover, dtype: Int16}                        # ESA CCI class
+  subsat_lat: {var: OnBoardLatitudes, dtype: float64}
+  subsat_lon: {var: OnBoardLongitudes, dtype: float64}
+  quality: {var: Quality_Flag, codes: {0: valid, 1: outside_latitude_range, 2: snow, 3: non_forest, 4: invalid_l1b}}
+  accuracy: {var: Accuracy_Flag, codes: {0: within_specs, 1: out_of_specs, 2: not_valid}}
+  uncertainty: {var: Uncertainty_Flag, codes: {0: low, 1: classification_mismatch, 2: outlier}}
+derived:
+  agb_valid: {from: quality, true_if: [valid], and_notna: agb}
+warnings: []
+optional: []
+bits: {}
+empty_if_all_missing: [agb]
+version_attr: L2_ProcessorVersion
+l1_version_attrs: [L1Merge_ProcessorVersion]
+sat_attrs: [SourceNumber]
+granule_id_attrs: [FileIDCode, DataTag]
+granule_attrs: [L2_ProcessorName, L2_ProcessorVersion, L2_ProcessorCreator, L1Merge_ProcessorVersion,
+                L1a_Processor_version, L1b_Processor_version, L1B_CX_ProcessorVersion, L1B_CC_ProcessorVersion,
+                L1B_PX_ProcessorVersion, GridResolution, FirstTimeStamp, LastTimeStamp, Product_creation_time]

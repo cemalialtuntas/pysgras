@@ -1,0 +1,15 @@
+# Varmap selection by processor version (root attribute of metadata_L1_merged.nc).
+# The first entry whose regex matches the version string is used. Unknown versions fall back to
+# `default` with a warning: check them with `pysgras inspect` and the reader's `varmap_missing`.
+version_attr: L1Merge_ProcessorVersion
+default: l1_merged_v1.yaml
+entries:
+  # 1.4.3.x: 2026-06 to mid 2026-07; 1.4.4.x: from 2026-07. Same names for all mapped variables
+  # (checked 2026-11-28 on 1.4.3.2 and 1.4.4.1, docs/reference/hydrognss/notes/09_discrepancies.md).
+  - match: '^1\.4\.[34]\.'
+    varmap: l1_merged_v1.yaml
+    checked: ["1.4.3.2", "1.4.4.1"]
+  # Files written by pysgras.testing (invented values, same variable names).
+  - match: '^synthetic'
+    varmap: l1_merged_v1.yaml
+    checked: ["synthetic-1"]

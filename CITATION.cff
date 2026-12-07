@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use PySGRAS, please cite it as below."
+title: "PySGRAS: Python Spaceborne GNSS-R Analysis Software"
+type: software
+authors:
+  - family-names: Altuntas
+    given-names: Cemali
+    orcid: "https://orcid.org/0000-0002-9660-6124"
+    affiliation: "Department of Geomatic Engineering, Yildiz Technical University, Istanbul, Türkiye"
+license: MIT
+repository-code: "https://github.com/cemalialtuntas/pysgras"
+version: "0.4.0"
+date-released: "2026-12-01"
+keywords:
+  - GNSS-R
+  - HydroGNSS
+  - reflectometry
+  - remote sensing

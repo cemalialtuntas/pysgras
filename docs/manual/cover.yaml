@@ -1,0 +1,13 @@
+# Cover page of the PDF manual (tools/build_manual.py). The version and the date are added by the tool.
+title: PySGRAS User Manual
+subtitle: Python toolkit for spaceborne GNSS-R data analysis (HydroGNSS)
+author: Cemali Altuntas
+orcid: 0000-0002-9660-6124
+affiliation:
+  - Department of Geomatic Engineering
+  - Yildiz Technical University
+  - Istanbul 34220, Türkiye
+email: cemali@yildiz.edu.tr
+repository: https://github.com/cemalialtuntas/pysgras
+license: The software is distributed under the MIT License.
+logo: assets/pysgras-logo.png

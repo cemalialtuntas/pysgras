@@ -1,0 +1,69 @@
+# HydroGNSS L1 flag reference. 1 = set unless 'set_value' says otherwise.
+# doc: document reference (ids in ../sources.yaml). file: FILE observation. data: DATA statistic.
+# use: what PySGRAS follows when doc and file disagree.
+thresholds_root_attrs:          # read per file; values below are FILE (L1b 1.4.4.0)
+  LowSNRThreshold:            {file: 0.5,  doc: -2.0, unit: dB,   doc_ref: L1ATBD12 3.2.8.2}
+  VeryLowSNRThreshold:        {file: -5.0, doc: -8.0, unit: dB,   doc_ref: L1ATBD12 3.2.8.2}
+  LowAGSPThreshold:           {file: 0.0,  doc: 5.0,  unit: dBi,  doc_ref: L1ATBD12 3.2.8.5}
+  HighNoiseKurtosisThreshold: {file: 4.0,  doc: null, unit: "1"}
+  HighIncidenceAngleThreshold: {file: absent, doc: 50.0, unit: deg, doc_ref: L1ATBD12 3.2.8.6}
+  data_check: "DATA: LowSNR at 0.5, VeryLowSNR at -5, LowAGSP at 0 exactly"
+
+l1b:
+  - {var: LowSNR,            group: Incoherent, dtype: uint8, pysgras: low_snr,  doc_ref: PM5 p.88}
+  - {var: VeryLowSNR,        group: Incoherent, dtype: uint8, pysgras: very_low_snr, doc_ref: PM5 p.88}
+  - {var: LowAGSP,           group: Incoherent, dtype: uint8, pysgras: low_agsp, doc_ref: PM5 p.88}
+  - {var: HighNoiseKurtosis, group: Incoherent, dtype: uint8, pysgras: high_noise_kurtosis, doc_ref: PM5 p.88}
+  - {var: DirectSignalInDDM, group: Incoherent, dtype: uint8, pysgras: direct_signal_in_ddm,
+     doc_ref: L1ATBD12 3.2.8.1, note: "geometric, 1 chip / 1000 Hz guard; GPS L1 and L5/E5a 1 ms ambiguity, Galileo E1 4 ms"}
+  - {var: RFInterferenceFlag, group: Incoherent, dtype: uint8, pysgras: rfi, doc_ref: none,
+     note: "undocumented; DATA set on 67-97 % of rows, tracks low SNR; not an RFI map"}
+  - var: LowOverallQuality
+    group: Incoherent
+    dtype: uint8
+    pysgras: low_quality
+    doc: "OR of VeryLowSNR, LowAGSP, TBD; also set when system gain is a fixed estimate"
+    doc_ref: PM5 p.86, p.88; L1ATBD12 3.2.8.8
+    data: "== VeryLowSNR OR RFInterferenceFlag (9926/9926 rows, L1b 1.4.4.0); LowAGSP not included"
+  - {var: SystemGainSourceFlagNadir, group: Incoherent, dtype: uint8, pysgras: null,
+     note: "1 = system gain estimate used", doc_ref: PM5 p.87}
+  - {var: HighIncidenceAngle, group: track, pysgras: null, file: absent, doc_ref: PM5 p.82}
+
+noc_px:                          # L1/E1 LHCP only; other channels fill
+  - {var: RFI_flag, group: Incoherent, dtype: int8, pysgras: px_rfi, set_value: 1, doc_ref: PM5 A.5.1, PXATBD3 3.3.7.1}
+  - {var: CA_flag,  group: Incoherent, dtype: int8, pysgras: px_correlator_anomaly, set_value: 1, doc_ref: PXATBD3 3.3.7.2}
+  - {var: SI_flag,  group: Incoherent, dtype: int8, pysgras: px_sea_ice, set_value: 1,
+     note: "ocean, |lat| > 45 deg, > 25 km from coast; descriptive", doc_ref: PM5 A.5.1, SWSATBD21 3.3}
+  - var: QC_pass_flag
+    group: Incoherent
+    dtype: int8
+    pysgras: px_qc_fail
+    doc: "0 if CA and RFI both 0; 1 if either set"
+    doc_ref: PM5 A.5.1 p.90
+    data: "RFI/CA rows always 0; Galileo clean rows 1; 65 % of GPS clean rows 0; finite reflectivity_px always 1"
+    use: "1 = pass, 0 = fail or not calibrated (px_qc_fail = value == 0)"
+
+ieec_cx:
+  - {var: Coherency, group: Incoherent, dtype: int16, values: {-1: unknown, 0: incoherent, 1: coherent},
+     rule: "PSR >= 2", doc_ref: IEECATBD47 4.1.2}
+  - var: PSRQualityFlags
+    doc_name: DDMPeakQualityFlags
+    group: Incoherent
+    dtype: uint16
+    pysgras: psr_bad
+    file: "attribute '1:Bad,0:Good'"
+    doc_ieec: "1 = PSR window partly outside DDM (bad)"
+    doc_pm5: "0 = not computed (bad), 1 = complete"
+    data: "set on 54 % of rows; PSR never 0 (0.05-32.4)"
+    use: "1 = bad (FILE, IEECATBD47)"
+  - {var: DDMPeakOffsetDistance, group: Incoherent, dtype: uint16, unit: pixels,
+     rule: "> 3 caution, > 13 not at SP", doc_ref: PM5 A.5.2}
+
+ieec_cc:
+  - {var: WF_CoherenceFlag, group: Coherent, dtype: int16, rate_hz: 25, rule: "CoherenceCoefficient >= 0.6"}
+
+root:
+  - {var: StarTrackerBlindingFlag, doc: "1 = blinded", file: "0 if blinded, 1 otherwise", use: file}
+  - {var: InEclipse, values: {0: sunlit, 1: eclipse}}
+  - {var: PositionFixValidity, values: {0: none, 1: 2D, 2: 3D}}
+  - {var: NadirLHCPBlackBodySwitchStatus, values: {0: DDM data, 1: black body}}

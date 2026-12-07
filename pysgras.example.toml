@@ -1,0 +1,29 @@
+# Copy this file to "pysgras.toml" (git-ignored) in your working directory,
+# or to ~/.config/pysgras/config.toml, and fill in your credentials.
+# Environment variables override this file:
+#   PYSGRAS_SFTP_USER, PYSGRAS_SFTP_PASSWORD, PYSGRAS_SFTP_KEY,
+#   PYSGRAS_SFTP_HOST, PYSGRAS_SFTP_PORT, PYSGRAS_SFTP_ROOT
+
+[sftp]
+host = "sftp.hydrognss.org"
+port = 2222
+user = ""
+password = ""
+key_file = ""          # optional private key instead of password
+root = ""              # remote prefix above HydroGNSS-1/, HydroGNSS-2/ (empty if at login dir)
+timeout = 60
+request_kb = 64        # SFTP read request size in KiB
+
+[run]
+workers = 4            # parallel sessions (the server rejected logins above about 4)
+work_dir = "scratch"   # temporary raw files (deleted after processing)
+index_dir = "data/index"   # per-granule track index (positions, times); "" disables it
+mirror_dir = "data/raw"     # local copies (pysgras get / mirror); read before the server; "" disables it
+
+# Accounts of the reference data sources (pysgras ref ..., pysgras.reference). Both are free.
+[earthdata]            # NASA Earthdata Login, for SMAP (https://urs.earthdata.nasa.gov)
+user = ""
+password = ""
+
+[cds]                  # Copernicus Climate Data Store, for ERA5-Land (https://cds.climate.copernicus.eu)
+key = ""               # API key from the CDS profile page; accept the ERA5-Land licence once on the web site

@@ -1,0 +1,60 @@
+# Variable map: HydroGNSS L2OP-SSM.nc (Sapienza SMART) -> PySGRAS l2_ssm table.
+# Checked on L2 processor 3.4 (HG1 2026-06-01 H06) and 3.6 (HG1 2026-06-15 H06, 2026-08-01 H06).
+# Structure: one group per track ("000000", ...). Rows follow the 1 Hz specular points of the track (same
+# count as L2 FT for the same tracks); soil moisture, reflectivity and counts are EASE-Grid 2.0 cell
+# values repeated for every specular point inside the cell. Count cells, not rows.
+# SoilMoistureMap (2D raster per track) is not part of the table.
+product: SSM
+table: l2_ssm
+version: v1
+track_group_regex: "^[0-9]{6}$"
+group: ""
+time: {var: ObservationMidPointTime, units: datenum}
+lat: DataLatitude
+lon: DataLongitude
+track_attrs:
+  gnss_system: {attr: Signal}            # "GPS" or "Galileo" (PM5 lists Signal as a variable)
+vars:
+  ssm: {var: SoilMoisture, dtype: float32, scale: 0.01}     # file: 100*m3/m3 (%); table: m3/m3
+  uncertainty_db: {var: Uncertainty, dtype: float32}        # 10 log10(1 + std/mean) of linear reflectivity
+  refl_lhcp_db: {var: Reflectivity_LHCP_dB, dtype: float32}   # mean of linear L1b refl., L1 LHCP points with LowSNR=0
+  refl_rhcp_db: {var: Reflectivity_RHCP_dB, dtype: float32} # empty from 3.6
+  n_sp_lhcp: {var: NumIntegratedSPs_LHCP, dtype: Int16}
+  n_sp_rhcp: {var: NumIntegratedSPs_RHCP, dtype: Int16}
+  agb: {var: AboveGroundBiomass, dtype: float32}            # t/ha (CCI)
+  dem_elev: {var: DEM_elevation, dtype: float32}            # m (GMTED 1 km)
+  dem_slope: {var: DEM_slope, dtype: float32}               # deg
+  land_cover: {var: LandUseLandCover, dtype: Int16}         # ESA CCI class code
+  ssm_quality: {var: SSMQuality, dtype: UInt32}             # 32-bit word, decoded below
+optional: []
+# SSMQuality bits (SSMATBD29 3.8). Document bit k = integer bit k-1. 3.4 and 3.6 set bit 1 when any other
+# bit is set. Bits 13 to 17 describe the algorithm and auxiliary data, not a defect.
+bits:
+  ssm_quality:
+    q_any: 0                 # doc bit 1
+    q_std_l1_lhcp: 1         # 2 high reflectivity std, L1 LHCP
+    q_std_l1_rhcp: 2         # 3
+    q_std_l5_lhcp: 3         # 4
+    q_snr_l1_lhcp: 4         # 5 low mean SNR, L1 LHCP
+    q_snr_l1_rhcp: 5         # 6
+    q_snr_l5_lhcp: 6         # 7
+    q_high_elevation: 7      # 8
+    q_high_slope: 8          # 9
+    q_peak_distance: 9       # 10 large distance between absolute and bounded peak
+    q_clip_min: 10           # 11 clipped at minimum
+    q_clip_max: 11           # 12 clipped at maximum
+    alg_single_pol: 12       # 13
+    alg_dual_pol: 13         # 14 dual-pol single-frequency
+    alg_dual_freq: 14        # 15 dual-frequency single-pol
+    aux_modis: 15            # 16 MODIS auxiliary data used
+    aux_no_dynamic: 16       # 17 no dynamic auxiliary data
+    q_high_coherence: 17     # 18 high mean coherence (water)
+empty_if_all_missing: [ssm, refl_lhcp_db, refl_rhcp_db]
+version_attr: L2_ProcessorVersion
+l1_version_attrs: [L1Merge_ProcessorVersion]
+sat_attrs: [Satellite, SourceNumber]
+granule_id_attrs: [FileIDCode, DataTag]
+granule_attrs: [L2_ProcessorName, L2_ProcessorVersion, L2_ProcessorCreator, L1Merge_ProcessorVersion,
+                L1a_ProcessorVersion, L1b_ProcessorVersion, L1B_CX_ProcessorVersion, L1B_CC_ProcessorVersion,
+                L1B_PX_ProcessorVersion, GridResolution, ProjectionType, FirstTimeStamp, LastTimeStamp,
+                ProductCreationTime, AlgorithmCoefficientsFile]

@@ -1,0 +1,81 @@
+# Code tables. doc refs in ../sources.yaml.
+# Names normalised from the document typos ("chrub", "needleleavedleaved").
+LandType:                        # ESA CCI Land Cover legend; PM5 p.82, L1ATBD12 Table 3-8
+  0: No_data
+  10: Cropland_rainfed
+  11: Cropland_rainfed_herbaceous_cover
+  12: Cropland_rainfed_tree_or_shrub_cover
+  20: Cropland_irrigated
+  30: Mosaic_cropland
+  40: Mosaic_natural_vegetation
+  50: Tree_broadleaved_evergreen_closed_to_open
+  60: Tree_broadleaved_deciduous_closed_to_open
+  61: Tree_broadleaved_deciduous_closed
+  62: Tree_broadleaved_deciduous_open
+  70: Tree_needleleaved_evergreen_closed_to_open
+  71: Tree_needleleaved_evergreen_closed
+  72: Tree_needleleaved_evergreen_open
+  80: Tree_needleleaved_deciduous_closed_to_open
+  81: Tree_needleleaved_deciduous_closed
+  82: Tree_needleleaved_deciduous_open
+  90: Tree_mixed
+  100: Mosaic_tree_and_shrub
+  110: Mosaic_herbaceous
+  120: Shrubland
+  121: Shrubland_evergreen
+  122: Shrubland_deciduous
+  130: Grassland
+  140: Lichens_and_mosses
+  150: Sparse_vegetation
+  151: Sparse_tree
+  152: Sparse_shrub
+  153: Sparse_herbaceous
+  160: Tree_cover_flooded_fresh_or_brackish_water
+  170: Tree_cover_flooded_saline_water
+  180: Shrub_or_herbaceous_cover_flooded
+  190: Urban
+  200: Bare_areas
+  201: Bare_areas_consolidated
+  202: Bare_areas_unconsolidated
+  210: Water
+  220: Snow_and_ice
+LandType_groups_FT:              # FTATBD31 Table 3
+  croplands: [10, 11, 12, 20, 30, 40]
+  forests: [50, 60, 61, 62, 70, 71, 72, 80, 81, 82, 90]
+  low_vegetation: [100, 110, 120, 121, 122, 130, 140, 150, 151, 152, 153]
+  wetlands: [160, 170, 180]
+  open_water: [210]
+  others: [190, 200, 201, 202, 220]
+SnowIceCover:                    # NSIDC; PM5 p.83
+  0: outside_coverage_area
+  1: open_water
+  2: land_without_snow
+  3: sea_ice_or_lake_ice
+  4: snow_covered_land
+CoastProximity: {unit: km, sign: "negative over land, positive over sea", doc_ref: PM5 p.83}
+GNSSConstellation: {0: GPS, 1: GLONASS, 2: Galileo, 3: BDS, 4: SBAS}   # HydroGNSS uses 0 and 2
+FrontEnd:                        # = channel group index for nadir
+  0: Nadir_L1E1_LHCP
+  1: Nadir_L1E1_RHCP
+  2: Nadir_L5E5_LHCP
+  3: Nadir_L5E5_RHCP
+  4: Zenith_L1E1_RHCP
+  5: Zenith_L1E1_LHCP
+  6: Zenith_L5E5_RHCP
+  7: Zenith_L5E5_LHCP
+SignalFrequency:
+  doc: [NO_SIGNAL, GPS_L1, GALILEO_E1, GPS_L5, GALILEO_E5]
+  file_seen: [Galileo_E1, Galileo_E5]
+  match: case-insensitive
+TrackingMode: {0: Idle, 1: DirectSignalOverride, 2: OpenLoopReflection}
+FrontEndGainMode: {0: FixedGain, 1: AutoUnmonitored, 2: AutomaticMonitored}
+LNASwitchStatus: {0: Antenna, 1: Reference}
+ClockStatus: {0: Uncorrected, 1: SignalOnlyCorrection, 2: CorrectionFromFix, 3: CorrectionFromFixWithUTC}
+AttitudeSource: {0: OnboardFromReSIStatus, 1: Platform, 2: NominalAttitudeAssumed, 3: GPSAttitude}
+AllocationMode: {0: Manual, 1: Auto, 2: Unknown, note: "FILE value 5 not in enum"}
+GnssBlock:
+  doc: {0: Unknown, 1: BlockI, 2: BlockII, 3: BlockIIA, 4: BlockIIR, 5: BlockIIR_A, 6: BlockIIR_B,
+        7: BlockIIR_M, 8: BlockIIF, 9: BlockIII, 10: IOV, 11: FOC1-2, 12: FOC3-22, 13: FOC23-34}
+  note: "FILE value 204 for Galileo SVN 221; stored coding differs from PM5"
+ProcessingType: [Onboard, ReplayInHardwareOnGround, SWROnGround, Ground3, Ground4, Ground5]
+FreezeThawState: {1: thaw, 2: reserved, 3: frozen, 255: no_data}

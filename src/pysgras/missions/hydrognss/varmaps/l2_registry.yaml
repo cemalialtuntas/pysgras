@@ -1,0 +1,64 @@
+# L2 varmap selection per product by L2 processor version (root attribute).
+# Products are recognised by file name or, for file objects, by the `detect` root attributes.
+# The first entry whose regex matches the version string is used; unknown versions fall back to
+# `default` with a warning. Versions and structure: docs/reference/hydrognss/notes/10_l2_inventory.md.
+products:
+  SSM:
+    file_patterns: ["L2OP-SSM*.nc"]
+    detect: {L2_ProcessorName: "(?i)soil moisture"}
+    version_attr: [L2_ProcessorVersion]
+    default: l2_ssm_v2.yaml
+    entries:
+      - match: '^3\.[0-6]($|\.)'
+        varmap: l2_ssm_v1.yaml
+        checked: ["3.4", "3.6"]
+      - match: '^3\.7($|\.)'
+        varmap: l2_ssm_v2.yaml
+        checked: ["3.7"]
+      - match: '^synthetic'            # files written by pysgras.testing (invented values)
+        varmap: l2_ssm_v2.yaml
+        checked: ["synthetic-1"]
+  FT:
+    file_patterns: ["L2OP-FT*.nc", "L2FT*.nc"]
+    detect: {"L2 FT ProcessorName": "(?i)freeze"}
+    version_attr: ["L2 FT ProcessorVersion"]
+    default: l2_ft_v1.yaml
+    entries:
+      - match: '^v?6\.'
+        varmap: l2_ft_v1.yaml
+        checked: [v6.1.2, v6.2.0]
+  SI:
+    file_patterns: ["L2OP_SI*.nc", "L2OP-SI*.nc"]
+    detect: {L2OP_SI_ProcessorName: "(?i)SI"}
+    version_attr: [L2OP_SI_ProcessorVersion]
+    tables: [low, high]          # low: 1 Hz incoherent (Low_Resolution); high: 25 Hz coherent (High_Resolution)
+    default_table: low
+    default: {low: l2_si_low_v2.yaml, high: l2_si_high_v2.yaml}
+    entries:
+      - match: '^3\.1\.'
+        varmap: {low: l2_si_low_v1.yaml, high: l2_si_high_v1.yaml}
+        checked: [3.1.6.0, 3.1.7.0]
+      - match: '^4\.0\.'
+        varmap: {low: l2_si_low_v2.yaml, high: l2_si_high_v2.yaml}
+        checked: [4.0.1.0]
+  FB:
+    file_patterns: ["L2OP-FB*.nc"]
+    detect: {L2_ProcessorName: "(?i)biomass"}
+    version_attr: [L2_ProcessorVersion]
+    default: l2_fb_v2.yaml
+    entries:
+      - match: '^v\.?1\.'
+        varmap: l2_fb_v1.yaml
+        checked: [v.1.6]
+      - match: '^v\.?2\.'
+        varmap: l2_fb_v2.yaml
+        checked: [v.2.0, v.2.1]
+  SWS:
+    file_patterns: ["L2OP_SWS*.nc", "L2OP-SWS*.nc"]
+    detect: {Name: "(?i)SWS"}
+    version_attr: [L2_ProcessorVersion]
+    default: l2_sws_v1.yaml
+    entries:
+      - match: 'v0\.39'
+        varmap: l2_sws_v1.yaml
+        checked: ["OP Beta Release 9 - v0.39"]

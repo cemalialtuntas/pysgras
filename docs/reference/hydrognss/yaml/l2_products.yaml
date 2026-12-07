@@ -1,0 +1,174 @@
+# L2/L3 products. Documents: PM5 7, 10, 11, A.7, A.8 (doc_*). Server files: inventory 2026-11-29
+# (notes/10_l2_inventory.md, file_*). Where they differ, `use:` says which one the code follows.
+# Variable-level details per processor version: notes/10 (structure check). Not read by PySGRAS yet.
+# Empty dimension-scale variables (FTTrack, DateTimeTrack, AGBsize, NumberOf*, StringLength, DelayAxis,
+# DopplerAxis, Time_Coh, 'size 1', 'size 2') hold zeros and are not data.
+
+version_attrs:   # root attribute names seen for the L1 versions recorded in L2/L3 files
+  L1Merge: [L1Merge_ProcessorVersion, "L1Merge ProcessorVersion"]
+  L1a: [L1a_ProcessorVersion, L1a_Processor_version, "L1a ProcessorVersion"]
+  L1b: [L1b_ProcessorVersion, L1b_Processor_version, "L1b ProcessorVersion"]
+  L1B_CX: [L1B_CX_ProcessorVersion, "L1B CX ProcessorVersion", "L1B_CX ProcessorVersion"]
+  L1B_CC: [L1B_CC_ProcessorVersion, "L1B CC ProcessorVersion", "L1B_CC ProcessorVersion"]
+  L1B_PX: [L1B_PX_ProcessorVersion, "L1B PX ProcessorVersion", "L1B_PX ProcessorVersion"]
+
+L2OP-SSM:
+  folder: HydroGNSS-<n>/L2OP-SSM/yyyy-MM/dd/Hhh
+  file: L2OP-SSM.nc
+  owner: Sapienza (+Tor Vergata)
+  version_attr: L2_ProcessorVersion
+  versions_seen: ["3.4", "3.6", "3.7"]
+  version_start: {"3.7": {HG1: "2026-09-12", HG2: "2026-09-26"}}   # from the granules over Oklahoma and Kansas
+  geometry: track-wise gridded (L2G), EASE-Grid 2.0, 25 km baseline
+  structure: track groups 000000..; no root variables
+  track_attrs: [TrackName, TrackIDOrbit, TopLeftColumn, TopLeftRow, Signal]   # Signal: GPS or Galileo
+  variables: [ObservationMidPointTime, ObservationUTCMidPointTime, DataLatitude, DataLongitude,
+              SoilMoisture, SoilMoistureMap, NumIntegratedSPs_LHCP, NumIntegratedSPs_RHCP,
+              Uncertainty, SSMQuality, Reflectivity_LHCP_dB, Reflectivity_RHCP_dB, AboveGroundBiomass,
+              DEM_elevation, DEM_slope, LandUseLandCover]
+  file_extra: [NumberOfSpecularPoints, NumberOfColumns, NumberOfRows, StringLength]
+  doc_only: [Signal, GridResolution]   # Signal is a track attribute, GridResolution a root attribute
+  raster_vars: [SoilMoistureMap]       # 2D per track; not part of the per-cell table
+  by_version:
+    "3.7": {added: [NumIntegratedSPs_LHCP5, QualityFlag], fill: {SSMQuality: 4294967295, QualityFlag: 4294967295}}
+  QualityFlag_3.7: mode of L1b LowOverallQuality in the cell
+  units: {SoilMoisture: "100*m3/m3 (%)", Uncertainty: dB, AboveGroundBiomass: t/ha, DEM_elevation: m}
+  SSMQuality_bits_doc: SSMATBD29 3.8 (bit 1 = any)
+  SSMQuality_bits_file: "doc bit k = integer bit k-1; bit 1 set in 3.4/3.6, not in 3.7; seen 1, 11-15, 17"
+
+L2OP-FT:
+  folder: HydroGNSS-<n>/L2OP-FT/yyyy-MM/dd/Hhh
+  doc_file: L2FT.nc
+  file: L2OP-FT.nc
+  use: file
+  owner: FMI
+  version_attr: "L2 FT ProcessorVersion"
+  versions_seen: [v6.1.2, v6.2.0]
+  doc_dims: [FTTrack]
+  structure: track groups 000000..; FTTrack is a variable inside each group
+  variables: [FTTrack, IntegrationMidPointTime, SpecularPointLat, SpecularPointLon, FreezeThawState,
+              LowOverallQuality, LowAGSP, LowSNR, VeryLowSNR]
+  optional: [FreezeThawStateChannelL5E5, LowOverallQualityChannelL5E5, LowAGSPChannelL5E5,
+             LowSNRChannelL5E5, VeryLowSNRChannelL5E5]   # present only in some tracks
+  codes: {FreezeThawState: {1: thaw, 2: reserved, 3: frozen, 255: no_data}}
+  by_version: {v6.2.0: {added: [], removed: []}}
+
+L2OP-SI:
+  folder: HydroGNSS-<n>/L2OP-SI/yyyy-MM/dd/Hhh
+  file: L2OP_SI.nc
+  owner: IEEC / ICE-CSIC
+  version_attr: L2OP_SI_ProcessorVersion
+  model_attr: L2OP_SI_RFModelVersion
+  versions_seen: [3.1.6.0, 3.1.7.0, 3.1.8.0, 4.0.1.0]   # RF model 2.0 up to 3.1.8.0, 4.0 with 4.0.1.0
+  structure: track groups 000000.., each with subgroups High_Resolution and Low_Resolution
+  groups:
+    High_Resolution: [Time_CoherentInt, WaterFlagCoherent, WaterProbabilityCoherent,
+                      Latitudes_CoherentInt, Longitudes_CoherentInt]
+    Low_Resolution: [IntegrationMidPointTime, SpecularPointLat, SpecularPointLon, DDMPeakOffsetDistance,
+                     DDMPeakQualityFlags, WaterFlagIncoherent, WaterProbabilityIncoherent, SIOverallQualityFlags]
+  root_thresholds: [LowSNRThreshold, VeryLowSNRThreshold, LowAGSPThreshold, HighNoiseKurtosisThreshold,
+                    HighIncidenceAngleThreshold]
+  rule: water if probability >= 0.5
+  fill: {WaterFlagCoherent: 9999, WaterProbabilityCoherent: 9999.0, WaterFlagIncoherent: 9999,
+         WaterProbabilityIncoherent: 9999.0, SIOverallQualityFlags: 9999, SIOverallQualityFlagsCoherent: 9999}
+  flag_codes: {SIOverallQualityFlags: {0: good, 1: bad}, WaterFlag: {0: land, 1: water}}
+  by_version:
+    "3.1": {note: "coherent lat/lon partly invalid (far outside +/-90/180); quality flags all 1 or empty",
+            optional: [Low_Resolution/DDMPeakQualityFlags]}
+    "4.0.1.0": {added: [High_Resolution/SIOverallQualityFlagsCoherent], removed: [Low_Resolution/DDMPeakQualityFlags]}
+
+L2OP-FB:
+  folder: HydroGNSS-<n>/L2OP-FB/yyyy-MM/dd/Hhh
+  file: L2OP-FB.nc
+  owner: IFAC-CNR
+  version_attr: L2_ProcessorVersion
+  versions_seen: [v.1.6, v.2.0, v.2.1]
+  structure: track groups 000000..
+  doc_variables: [AGB, IntegrationMidPointTime, LandCover, OnboardLatitudes, OnboardLongitudes,
+                  SpecularPointLatitudes, SpecularPointLongitudes, Quality_Flag, Uncertainty_Flag]
+  variables: [AGB, AGBsize, Accuracy_Flag, IntegrationMidPointTime, LandCover, OnBoardLatitudes,
+              OnBoardLongitudes, SpecularPointLatitudes, SpecularPointLongitudes, Quality_Flag,
+              Uncertainty_Flag]
+  use: file
+  doc_codes: {Quality_Flag: {0: good, 1: bad}, Uncertainty_Flag: "0-100 %, 100 most reliable"}
+  by_version:
+    v.1.6:
+      codes: {Quality_Flag: {0: good, 1: bad}, Accuracy_Flag: "0-100 %", Uncertainty_Flag: "0-100 %, per track"}
+      note: "file text says 0 bad / 1 good; data: 0 on every row with AGB (follow the data)"
+    v.2:   # v.2.0 and v.2.1
+      codes:
+        Quality_Flag: {0: valid, 1: outside_latitude_range, 2: snow, 3: non_forest, 4: invalid_l1b}
+        Accuracy_Flag: {0: within_specs, 1: out_of_specs, 2: not_valid}
+        Uncertainty_Flag: {0: low, 1: classification_mismatch, 2: outlier}   # 3 also seen, undocumented
+
+L2OP-SWS:
+  folder: HydroGNSS-<n>/L2OP-SWS/yyyy-MM/dd/Hhh
+  file: L2OP_SWS.nc
+  owner: NOC
+  version_attr: L2_ProcessorVersion
+  versions_seen: ["OP Beta Release 9 - v0.39"]
+  doc_dims: [DateTime]
+  doc_groups: {Incoherent: [U10, SI]}
+  structure: track groups 000000.. with variables and subgroups Channel0..3
+  variables: [DateTimeTrack, IntegrationMidPointTime, QC_pass_flag, SpecularPointLat, SpecularPointLon, U10, SI]
+  channel_groups: [Channel0, Channel1, Channel2, Channel3]   # Channel<N>/Incoherent repeats the track
+                                                             # variables; track level = Channel0
+  fill: {QC_pass_flag: -99, SI: -99, U10: -9999.0, SpecularPointLat: -9999.0, SpecularPointLon: -9999.0}
+  flag_codes: {QC_pass_flag: {1: ok, 0: flagged}}
+  note: SI has 0/1 values also where QC_pass_flag = 0; mask with QC_pass_flag
+  use: file
+  units: {U10: "m/s (0-20, NaN outside or QC fail)", SI: "0 ocean, 1 sea ice, NaN if QC fail"}
+
+L3OP-SSM:
+  folder: L3Products/L3OP-SSM/yyyy-MM/dd
+  file: L3OP-SSM.nc
+  version_attr: L3_ProcessorVersion
+  versions_seen: ["3.6", "3.7"]
+  structure: one group 000000
+  time_span: "not one UTC day; FirstTimeStamp/LastTimeStamp 6 h to 24 h, cell times 11.6 h to 29.8 h (two files)"
+  doc_dims: [NumberOfPoints, NumberOfColumns, NumberOfRows]
+  variables: [MeanObservationTime, MeanObservationUTCTime, DataMeanLatitude, DataMeanLongitude,
+              SoilMoisture, SoilMoistureMap, NumIntegratedSPs_LHCP, NumIntegratedSPs_RHCP, Uncertainty,
+              QualityFlag, Reflectivity_LHCP_dB, Reflectivity_RHCP_dB, AboveGroundBiomass, DEM_elevation,
+              DEM_slope, LandUseLandCover, Signal, NumberOfPoints, NumberOfColumns, NumberOfRows, StringLength]
+  group_attrs: [MapName, TopLeftColumn, TopLeftRow]
+  raster_vars: [SoilMoistureMap]
+  by_version:
+    "3.6": {QualityFlag: 32-bit word (doc SSMQuality)}
+    "3.7": {added: [NumIntegratedSPs_LHCP5, SSMQuality], QualityFlag: mode of L1b LowOverallQuality,
+            fill: {SSMQuality: 4294967295, QualityFlag: 4294967295}}
+  missing: {Uncertainty: 9.969209968386869e+36}   # netCDF default fill, no attribute
+  doc_names: {QualityFlag: SSMQuality, NumIntegratedSPs_LHCP: NumIntegratedSP_LHCP,
+              NumIntegratedSPs_RHCP: NumIntegratedSP_RHCP}
+  use: file
+
+L3OP-FT:
+  folder: L3Products/FT/yyyy-MM/dd
+  file: L3OP-FT.nc
+  version_attr: "L3 ProcessorVersion"
+  versions_seen: [v6.1.2.1, v6.2.0]
+  grid: EASE-2 north polar, 25 km, 720 x 720, 10-day window
+  structure: flat (root variables)
+  dims: [x, y]
+  variables: [crs, x, y, date, datestamp, FreezeThawState, QualityFlag, dnum, FreezeThawStateChannelL5E5,
+              QualityFlagChannelL5E5, dnumChannelL5E5]
+  QualityFlag_bits: "uint8 eddccbba (FTATBD31 Table 8)"
+  crs: EASE-Grid 2.0 North, Lambert azimuthal equal area, x/y in m
+  fill_attr: fill_value   # 255; not _FillValue
+  root_attrs_time: [InputStartDataset, InputEndDataset]
+
+L3OP-FB:
+  doc_folder: L3Products/FB/yyyy-MM_yyyy-MM
+  folder: L3Products/FB/yyyy-MM
+  use: file
+  file: L3OP-FB.nc   # select exactly this name; 2026-05 also has *_Emanuele.nc and *_original.nc
+  version_attr: L3_ProcessorVersion
+  versions_seen: [L3_OP_v.1.6, L3_OP_v.2.0, L3_OP_v.2.1]
+  grid: "EASE-Grid 2.0 25 km; doc 6 months, server one file per month (time span to check)"
+  groups: {Auxiliary: [LandCover, SPcount], Coordinates: [Latitudes, Longitudes], L3: [AGB],
+           Flags: [Accuracy_Flag, Quality_Flag, Uncertainty_Flag]}
+  variables: [LandCover]   # root only in the 2026-05 file; later in group Auxiliary
+  shape: [584, 1388]       # EASE-Grid 2.0 global 25 km
+  window: rolling 6 months per monthly file (dates in the L3/AGB description)
+  flag_codes: "undocumented, not the L2 FB codes; Quality_Flag 0-3 follows SPcount (notes 09 A59)"
+  dimension_variables: ["size 1", "size 2"]

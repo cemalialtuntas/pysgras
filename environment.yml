@@ -1,0 +1,32 @@
+# Conda environment for PySGRAS development (Windows, Linux, macOS).
+#   conda env create -f environment.yml
+#   conda activate pysgras
+name: pysgras
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - pyarrow
+  - netcdf4
+  - h5py
+  - pyproj
+  - paramiko
+  - pyyaml
+  - shapely
+  - rasterio
+  - matplotlib
+  - cartopy
+  - xarray
+  - earthaccess
+  - cdsapi
+  - pytest
+  - pytest-cov
+  - ruff
+  - mkdocs-material
+  - mkdocstrings-python
+  - pymdown-extensions<12
+  - pip
+  - pip:
+      - -e .

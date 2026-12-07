@@ -1,0 +1,99 @@
+# Variable map: HydroGNSS L1a calibration files of a granule -> PySGRAS tables.
+# Confirmed on HG1 2026-06-15 H06 (L1a 1.4.3.0) and HG1 2026-08-01 H06 (L1a 1.4.4.0).
+#
+#   directSignalPowerL1E1.nc, directSignalPowerL5E5.nc
+#       flat 1-D arrays, one row per (second, transmitter) tracked by the zenith antenna
+#       (about 270 000 rows for L1/E1 and 125 000 for L5/E5 per 6 h granule)
+#   blackbodyNadir{L1E1,L5E5}{LHCP,RHCP}.nc, blackbodyZenith{L1E1,L5E5}.nc
+#       flat 1-D arrays plus DDM (n, Doppler 20, delay 52), one row per blackbody DDM; bursts of
+#       4 to 5 DDMs (1 s apart) about every 600 s (nadir) and 6000 s (zenith)
+#
+# Where the file attribute and the values disagree, comments give the right unit.
+
+product: l1a_aux
+version: v1
+
+internal_temperatures: &temps        # order from the blackbody long_name attributes; same in the
+  temp_nadir_lna_lhcp_c: InternalTemperatures0   # direct files (equal values at blackbody times)
+  temp_nadir_lna_rhcp_c: InternalTemperatures1
+  temp_zenith_lna_c: InternalTemperatures2
+  temp_front_end0_c: InternalTemperatures3
+  temp_front_end1_c: InternalTemperatures4
+  temp_zenith_antenna_c: InternalTemperatures5
+  temp_nadir_antenna_c: InternalTemperatures6
+
+direct_signal:
+  time: {var: DateTime, units: datenum}
+  name_attr: Name                    # e.g. "Direct Signal Power Results ZenithL1E1"
+  signal: {"re:L1E1": L1, "re:L5E5": L5}
+  vars:
+    prn: PRN
+    svn: SVN                         # > 100: Galileo, otherwise GPS (matches the metadata tracks)
+    gnss_block: GnssBlock            # file enum (GPS blocks 1-9; 203, 204 seen for Galileo)
+    gain_mode: FEGainMode            # 0 FixedGain, 1 AutoUnmonitored, 2 AutomaticMonitored
+    rf_gain_code: FrontEndRFGainCode
+    if_coarse_gain_code: FrontEndIFCoarseGainCode
+    if_fine_gain_code: FrontEndIFFineGainCode
+    adc_magnitude_pct: ADCPercentageMagnitude
+    adc_positive_pct: ADCPercentagePositive
+    signal_power: SignalPower        # power counts
+    noise_power: NoisePower          # power counts
+    sys_gain_db: SystemGainCorrected
+    sys_gain_temp_comp_db: SystemGainTempCompensation
+    sys_gain_agc_comp_db: SystemGainAGCCompensation
+    rx_gain_setting_db: ReceiverGainSetting
+    rx_gain_setting_bb_db: ReceiverGainSettingBB
+    ant_temp_k: AntennaTemperature   # K (file attribute says dB; values about 450 to 2600)
+    rx_temp_k: RxTemperature         # K (file attribute says dB; values about 70)
+    gain_estimate: SystemGainEstimateFlag
+    power_at_antenna_dbw: CalibratedPowerAtAntennaPort
+    rx_gain_to_tx_dbi: ReceiverGainTowardsTx
+    eirp_modelled_dbw: EIRPtoReceiverModelled     # CM1
+    eirp_measured_dbw: EIRPtoReceiverMeasured     # CM3
+    tx_gain_to_rx_db: TransmitterGainTowardsRx
+    rx_to_tx_az_deg: RxToTxAzimuthInDegrees
+    rx_to_tx_el_deg: RxToTxElevationInDegrees
+    tx_to_rx_az_deg: TxToRxAzimuthInDegrees
+    tx_to_rx_el_deg: TxToRxElevationInDegrees
+    tx_yaw_deg: TxYaw
+    in_eclipse: InEclipse
+    zenith_bb_switch: ZenithRHCPBlackBodySwitchStatus
+    roll_deg: AttitudeRoll
+    pitch_deg: AttitudePitch
+    yaw_deg: AttitudeYaw
+    <<: *temps
+  optional_vars:
+    tx_modified_yaw: TxModifiedYawSteeringFlag    # L1a 1.4.4.0 only
+
+blackbody:
+  time: {var: IntegrationMidPointTime, units: datenum}
+  type_attr: BlackbodyType           # equals the FrontEnd code (PM5 text: 0 nadir, 1 zenith)
+  front_ends: {0: NadirL1E1LHCP, 1: NadirL1E1RHCP, 2: NadirL5E5LHCP, 3: NadirL5E5RHCP,
+               4: ZenithL1E1, 5: ZenithL5E5}
+  ddm: DDM                           # uint16 (n, Doppler, delay), 65535 at the peak of each DDM
+  vars:
+    front_end: FrontEnd
+    prn: PRN
+    channel: ReflectionChannelNumber
+    noise_whole_ddm: DDMPixelValueNoiseWholeDDM   # power counts; equals mean(DDM / 65535 x ddm_scaling)
+    ddm_scaling: DDMOutputNumericalScaling        # power counts of the peak pixel
+    lna_temp_c: LNATemperature
+    gain_mode: FrontEndGainMode
+    gain_control: FrontEndGainControlSetting
+    rf_gain_code: FrontEndRFGainCode
+    if_coarse_gain_code: FrontEndIFCoarseGainCode
+    if_fine_gain_code: FrontEndIFFineGainCode
+    adc_offset_lsb: ADCOffset
+    adc_magnitude_pct: ADCPercentageMagnitude
+    adc_positive_pct: ADCPercentagePositive
+    coherent_integration_ms: CoherentIntegrationTime
+    incoherent_integrations: IncoherentIntegrations
+    delay_resolution_ns: DelayResolution
+    doppler_resolution_hz: DopplerResolution
+    tracking_offset_delay_px: TrackingOffsetDelayInPixels
+    tracking_offset_doppler_hz: TrackingOffsetDopplerHz
+    rx_x_m: ReceiverPositionX
+    rx_y_m: ReceiverPositionY
+    rx_z_m: ReceiverPositionZ
+    <<: *temps
+  optional_vars: {}

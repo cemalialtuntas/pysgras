@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="340.15748pt" height="164.409449pt" viewBox="0 0 340.15748 164.409449" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 164.409449 
+L 340.15748 164.409449 
+L 340.15748 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 6.80315 2.834646 
+L 92.409449 2.834646 
+Q 96.377953 2.834646 96.377953 6.80315 
+L 96.377953 75.401575 
+Q 96.377953 79.370079 92.409449 79.370079 
+L 6.80315 79.370079 
+Q 2.834646 79.370079 2.834646 75.401575 
+L 2.834646 6.80315 
+Q 2.834646 2.834646 6.80315 2.834646 
+z
+" clip-path="url(#pc5c845f064)" style="fill: #ffffff; stroke: #444444; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 125.858268 2.834646 
+L 211.464567 2.834646 
+Q 215.433071 2.834646 215.433071 6.80315 
+L 215.433071 75.401575 
+Q 215.433071 79.370079 211.464567 79.370079 
+L 125.858268 79.370079 
+Q 121.889764 79.370079 121.889764 75.401575 
+L 121.889764 6.80315 
+Q 121.889764 2.834646 125.858268 2.834646 
+z
+" clip-path="url(#pc5c845f064)" style="fill: #dbe8f6; stroke: #257de0; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 244.913386 2.834646 
+L 330.519685 2.834646 
+Q 334.488189 2.834646 334.488189 6.80315 
+L 334.488189 75.401575 
+Q 334.488189 79.370079 330.519685 79.370079 
+L 244.913386 79.370079 
+Q 240.944882 79.370079 240.944882 75.401575 
+L 240.944882 6.80315 
+Q 240.944882 2.834646 244.913386 2.834646 
+z
+" clip-path="url(#pc5c845f064)" style="fill: #ffffff; stroke: #444444; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 96.377953 37.275591 
+Q 109.133858 37.275591 120.77173 37.275591 
+" clip-path="url(#pc5c845f064)" style="fill: none; stroke: #444444; stroke-linecap: round"/>
+    <path d="M 117.17173 35.475591 
+L 120.77173 37.275591 
+L 117.17173 39.075591 
+z
+" clip-path="url(#pc5c845f064)" style="fill: #444444; stroke: #444444; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 121.889764 56.409449 
+Q 109.133858 56.409449 97.495987 56.409449 
+" clip-path="url(#pc5c845f064)" style="fill: none; stroke: #444444; stroke-linecap: round"/>
+    <path d="M 101.095987 58.209449 
+L 97.495987 56.409449 
+L 101.095987 54.609449 
+z
+" clip-path="url(#pc5c845f064)" style="fill: #444444; stroke: #444444; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 215.433071 37.275591 
+Q 228.188976 37.275591 239.826848 37.275591 
+" clip-path="url(#pc5c845f064)" style="fill: none; stroke: #444444; stroke-linecap: round"/>
+    <path d="M 236.226848 35.475591 
+L 239.826848 37.275591 
+L 236.226848 39.075591 
+z
+" clip-path="url(#pc5c845f064)" style="fill: #444444; stroke: #444444; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 240.944882 56.409449 
+Q 228.188976 56.409449 216.551105 56.409449 
+" clip-path="url(#pc5c845f064)" style="fill: none; stroke: #444444; stroke-linecap: round"/>
+    <path d="M 220.151105 58.209449 
+L 216.551105 56.409449 
+L 220.151105 54.609449 
+z
+" clip-path="url(#pc5c845f064)" style="fill: #444444; stroke: #444444; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 6.80315 121.889764 
+L 333.354331 121.889764 
+Q 337.322835 121.889764 337.322835 125.858268 
+L 337.322835 157.606299 
+Q 337.322835 161.574803 333.354331 161.574803 
+L 6.80315 161.574803 
+Q 2.834646 161.574803 2.834646 157.606299 
+L 2.834646 125.858268 
+Q 2.834646 121.889764 6.80315 121.889764 
+z
+" clip-path="url(#pc5c845f064)" style="fill: #eeeeee; stroke: #777777; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="8.503937" y="15.623112" transform="rotate(-0 8.503937 15.623112)">Reader</text>
+   </g>
+   <g id="text_2">
+    <text style="font-style: italic; font-size: 7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #555555" x="8.503937" y="25.647373" transform="rotate(-0 8.503937 25.647373)">pysgras.missions</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="8.503937" y="35.871463" transform="rotate(-0 8.503937 35.871463)">h5py, netCDF4:</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="8.503937" y="45.934455" transform="rotate(-0 8.503937 45.934455)">many small reads</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="8.503937" y="55.997447" transform="rotate(-0 8.503937 55.997447)">at many offsets</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="127.559055" y="15.623112" transform="rotate(-0 127.559055 15.623112)">Block cache</text>
+   </g>
+   <g id="text_7">
+    <text style="font-style: italic; font-size: 7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #555555" x="127.559055" y="25.647373" transform="rotate(-0 127.559055 25.647373)">BlockCacheFile</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="127.559055" y="35.871463" transform="rotate(-0 127.559055 35.871463)">blocks of 128 KiB</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="127.559055" y="45.934455" transform="rotate(-0 127.559055 45.934455)">kept in memory;</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="127.559055" y="55.997447" transform="rotate(-0 127.559055 55.997447)">fetches only the</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="127.559055" y="66.060439" transform="rotate(-0 127.559055 66.060439)">missing blocks</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="246.614173" y="15.623112" transform="rotate(-0 246.614173 15.623112)">SFTP server</text>
+   </g>
+   <g id="text_13">
+    <text style="font-style: italic; font-size: 7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #555555" x="246.614173" y="25.647373" transform="rotate(-0 246.614173 25.647373)">paramiko</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="246.614173" y="35.871463" transform="rotate(-0 246.614173 35.871463)">requests of 64 KiB,</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="246.614173" y="45.934455" transform="rotate(-0 246.614173 45.934455)">several on the way</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="246.614173" y="55.997447" transform="rotate(-0 246.614173 55.997447)">at the same time</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #555555" x="109.133858" y="31.833942" transform="rotate(-0 109.133858 31.833942)">read</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #555555" x="109.133858" y="65.474144" transform="rotate(-0 109.133858 65.474144)">bytes</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #555555" x="228.188976" y="31.833942" transform="rotate(-0 228.188976 31.833942)">read</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #555555" x="228.188976" y="65.474144" transform="rotate(-0 228.188976 65.474144)">blocks</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="2.834646" y="99.367526" transform="rotate(-0 2.834646 99.367526)">Each request waits for its answer (about 70 ms from Istanbul). Read one by one, the</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="2.834646" y="109.430518" transform="rotate(-0 2.834646 109.430518)">small reads of the HDF5 library would cost one round trip each.</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="8.503937" y="134.67823" transform="rotate(-0 8.503937 134.67823)">Example: one Level 1 metadata file, 17 October 2026</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="8.503937" y="145.430518" transform="rotate(-0 8.503937 145.430518)">432 MB on the server; its full structure listed after reading 34 MB (7.9 %) in 41 s.</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="8.503937" y="155.49351" transform="rotate(-0 8.503937 155.49351)">An extraction reads only the tracks that cross the area (track index).</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc5c845f064">
+   <rect x="0" y="0" width="340.15748" height="164.409449"/>
+  </clipPath>
+ </defs>
+</svg>

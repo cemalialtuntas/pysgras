@@ -1,0 +1,35 @@
+# Variable map: HydroGNSS L2OP-FT.nc (FMI freeze/thaw) -> PySGRAS l2_ft table.
+# Checked on L2 FT v6.1.2 (HG1 2026-06-01, 06-15, 08-01) and v6.2.0 (HG1 2026-10-01 H00): same variables.
+# Structure: one group per track, one row per 1 Hz specular point (as L1b). L5E5 variables exist only in
+# tracks with an L5 channel (optional). FTTrack is an empty dimension variable.
+product: FT
+table: l2_ft
+version: v1
+track_group_regex: "^[0-9]{6}$"
+group: ""
+time: {var: IntegrationMidPointTime, units: datenum}
+lat: SpecularPointLat
+lon: SpecularPointLon
+track_attrs: {}
+vars:
+  ft_state: {var: FreezeThawState, codes: {1: thaw, 2: reserved, 3: frozen}, missing: [255]}
+  ft_state_l5: {var: FreezeThawStateChannelL5E5, codes: {1: thaw, 2: reserved, 3: frozen}, missing: [255]}
+  low_quality: {var: LowOverallQuality, dtype: boolean}
+  low_snr: {var: LowSNR, dtype: boolean}
+  very_low_snr: {var: VeryLowSNR, dtype: boolean}
+  low_agsp: {var: LowAGSP, dtype: boolean}
+  low_quality_l5: {var: LowOverallQualityChannelL5E5, dtype: boolean}
+  low_snr_l5: {var: LowSNRChannelL5E5, dtype: boolean}
+  very_low_snr_l5: {var: VeryLowSNRChannelL5E5, dtype: boolean}
+  low_agsp_l5: {var: LowAGSPChannelL5E5, dtype: boolean}
+optional: [ft_state_l5, low_quality_l5, low_snr_l5, very_low_snr_l5, low_agsp_l5]
+bits: {}
+empty_if_all_missing: [ft_state, ft_state_l5]
+version_attr: "L2 FT ProcessorVersion"
+l1_version_attrs: ["L1Merge ProcessorVersion", L1Merge_ProcessorVersion]
+sat_attrs: ["Source Number", SourceNumber]
+granule_id_attrs: [FileIDCode]
+granule_attrs: ["L2 FT ProcessorName", "L2 FT ProcessorVersion", "L2 FT ProcessorCreator",
+                "L1Merge ProcessorVersion", "L1a ProcessorVersion", "L1b ProcessorVersion",
+                "L1B CX ProcessorVersion", "L1B CC ProcessorVersion", "L1B PX ProcessorVersion",
+                "Auxiliary air temperature dataset", "Auxiliary air temperature used", "date created"]

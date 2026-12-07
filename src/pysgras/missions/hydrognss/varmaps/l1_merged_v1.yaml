@@ -1,0 +1,147 @@
+# Variable map: HydroGNSS metadata_L1_merged.nc -> PySGRAS canonical schema.
+# Confirmed on HG1 2026-08-01 H06 (L1Merge_ProcessorVersion 1.4.4.1, L1B-PX OP Beta R9 v0.39) and
+# HG1 2026-06-15 H06 (1.4.3.2). Selected through registry.yaml by the file version.
+#
+# File structure:
+#   /                      root attributes, per-epoch receiver variables (1 Hz)
+#   /<track>               "000000" ... : track attributes, per-epoch specular point geometry
+#   /<track>/Channel<N>    channel attributes (SignalFrequency, SignalPolarisation)
+#   /<track>/Channel<N>/Incoherent   1 Hz L1b / L1B-PX / L1B-CX observables and flags
+#   /<track>/Channel<N>/Coherent     coherent-channel products (IEEC L1B-CC), see the coherent section
+#
+# Documented definitions, units and codes: docs/reference/hydrognss/ (PDGS Product Manual v5.0,
+# L1 ATBD 12.0). Where the file attribute and the documents disagree, comments give the right unit.
+
+product: metadata_L1_merged
+version: v1
+version_attr: L1Merge_ProcessorVersion
+
+track_group_regex: "^[0-9]{6}$"
+channel_group_regex: "^Channel[0-9]+$"
+
+time:
+  var: IntegrationMidPointTime   # track level, 1 value per DDM epoch
+  units: datenum                 # MATLAB datenum: days from January 0, 0000
+
+# Root-level pruning: keep only tracks active while the receiver sub-satellite point
+# is within buffer_deg of the AOI. At HydroGNSS altitude a specular point at 65-70 deg
+# incidence lies about 9-10 deg (great circle) from the sub-satellite point.
+# Benchmark HG1 2026-08-01 H06: 10 deg kept all points with 16 instead of 24 candidate tracks.
+prefilter:
+  # DISABLED: validation (2026-11-25) showed missed tracks (84 vs 120, 0 vs 238, 960 vs 1330
+  # points). Diagnosis: ActiveTracks ids are not the track group TrackID at the same epoch
+  # (e.g. track 22 data 21:41-21:55 UTC, id 22 listed in ActiveTracks 01:49-02:04 UTC).
+  enabled: false
+  subsat_lat: ReceiverSubSatLatitude
+  subsat_lon: ReceiverSubSatLongitude
+  active_tracks: [ActiveTracks0, ActiveTracks1, ActiveTracks2, ActiveTracks3,
+                  ActiveTracks4, ActiveTracks5, ActiveTracks6, ActiveTracks7]
+  buffer_deg: 10.0
+
+track_attrs:
+  prn: PRN
+  svn: SVN
+  gnss_system: GNSSConstellation
+track_vars:
+  sp_lat: SpecularPointLat
+  sp_lon: SpecularPointLon
+  inc_angle: SPIncidenceAngle
+  land_type: LandType           # ESA CCI Land Cover class code (PM5 A.4.3.2, L1 ATBD Table 3-8)
+  snow_ice: SnowIceCover        # NSIDC: 0 outside coverage, 1 open water, 2 land no snow, 3 sea/lake ice,
+                                # 4 snow land (labels: pysgras.ancillary.landcover.add_snow_ice_labels)
+  coast_km: CoastProximity      # km, negative over land, positive over sea (PM5 A.4.3.2)
+  reflection_height: ReflectionHeight
+
+channel_attrs:
+  signal: SignalFrequency
+  pol: SignalPolarisation
+  channel_id: ChannelID
+channel_vars:
+  reflectivity: Incoherent/ReflectionCoefficientAtSP        # L1b Gamma (dB)
+  nbrcs: Incoherent/Sigma0                                  # L1b sigma0, stored in dB (PM5 says m2/m2)
+  snr: Incoherent/DDMSNRAtPeakSingleDDM                     # dB, 10 log10(P/N - 1), bounded peak / MeanNoise
+  coherence: Incoherent/PowerSpreadRatio                    # IEEC L1B-CX; valid only if psr_bad is clear
+  coherency: Incoherent/Coherency                           # -1 unknown, 0 incoherent, 1 coherent
+  reflectivity_px: Incoherent/ReflectionCoefficientAtSP_CM2 # NOC L1B-PX Gamma
+  nbrcs_px: Incoherent/Sigma0_CM2                           # NOC L1B-PX sigma0
+  antenna_gain_db: Incoherent/AntennaGainTowardsSpecularPoint
+  eirp_dbm: Incoherent/EIRP     # values are dBW (PM5; file attribute says dBm); name kept for stored data
+  # noise and power terms (to separate weak signal from a raised noise floor, e.g. RFI)
+  reflected_power_db: Incoherent/MeasuredReflectedSignalPower   # dBW (PM5)
+  noise_mean: Incoherent/MeanNoise                              # power counts
+  noise_pixel: Incoherent/DDMPixelValueNoise                    # power counts
+  noise_kurtosis: Incoherent/NoiseKurtosis
+  ant_temp_nadir: Incoherent/AntennaTemperatureNadir            # K (PM5 p.87; file attribute dB is wrong)
+  psr_peak_offset: Incoherent/DDMPeakOffsetDistance             # pixels, IEEC CX; > 3 caution, > 13 not at SP
+  coherent_fraction: Coherent/PercentageCoherenceCoefficient   # IEEC CC, 1 Hz: share of 25 Hz samples with CC >= 0.6
+
+labels:
+  gnss_system: {"0": GPS, "1": GLONASS, "2": Galileo, "3": BDS, "4": SBAS}
+  signal: {"re:(L1|E1)": L1, "re:(L5|E5)": L5}   # matched case-insensitively (GPS_L1, Galileo_E1, ...)
+
+# Root attributes stored with each granule (Parquet metadata), needed to report thresholds and versions.
+granule_attrs: [L1Merge_ProcessorVersion, L1a_ProcessorVersion, L1b_ProcessorVersion, L1B_PX_ProcessorVersion,
+                L1B_CX_ProcessorVersion, L1B_CC_ProcessorVersion, FileIDCode, FirstTimeStamp, LastTimeStamp,
+                GpsUTCOffset, LowSNRThreshold, VeryLowSNRThreshold, LowAGSPThreshold,
+                HighNoiseKurtosisThreshold, HighIncidenceAngleThreshold, BoundingBoxDelay,
+                BoundingBoxDoppler, SizeOfNoiseCorners, NumberOfNoiseDDMs]
+
+# Entries allowed to be absent in some processor versions (not reported in varmap_missing).
+# None so far: all entries above exist in 1.4.3.2 and 1.4.4.1.
+optional: []
+
+# Flag semantics and doc/file conflicts: docs/reference/hydrognss/yaml/flags.yaml
+flags:
+  low_quality:           {var: Incoherent/LowOverallQuality, level: channel}
+  low_snr:               {var: Incoherent/LowSNR, level: channel}
+  very_low_snr:          {var: Incoherent/VeryLowSNR, level: channel}
+  direct_signal_in_ddm:  {var: Incoherent/DirectSignalInDDM, level: channel}
+  high_noise_kurtosis:   {var: Incoherent/HighNoiseKurtosis, level: channel}
+  low_agsp:              {var: Incoherent/LowAGSP, level: channel}
+  rfi:                   {var: Incoherent/RFInterferenceFlag, level: channel}   # undocumented; tracks low SNR
+  px_rfi:                {var: Incoherent/RFI_flag, level: channel, true_values: [1]}
+  px_correlator_anomaly: {var: Incoherent/CA_flag, level: channel, true_values: [1]}
+  px_sea_ice:            {var: Incoherent/SI_flag, level: channel, true_values: [1]}
+  # QC_pass_flag: data show 1 = pass, 0 = CA/RFI or not calibrated (PM5 A.5.1 text states the opposite)
+  px_qc_fail:            {var: Incoherent/QC_pass_flag, level: channel, true_values: [0]}
+  # PSRQualityFlags (doc name DDMPeakQualityFlags): file attribute 1:Bad,0:Good
+  psr_bad:               {var: Incoherent/PSRQualityFlags, level: channel, true_values: [1]}
+  gain_estimate:         {var: Incoherent/SystemGainSourceFlagNadir, level: channel, true_values: [1]}
+
+# Coherent channel (IEEC L1B-CC): one sample per 40 ms coherent group (25 Hz) in each
+# /<track>/Channel<N>/Coherent group, on its own time axis. Read by coherent.read_coherent.
+coherent:
+  group: Coherent
+  time: {var: Time_CoherentInt, units: datenum}
+  # L1B-CC versions whose 25 Hz samples lie within the seconds that have a DDM (25 per 1 Hz epoch,
+  # positions within 0.04 deg of the 1 Hz path; checked on 2.1.8.7). Only for these are tracks
+  # screened with the 1 Hz positions and the track index. In 2.1.7.2 (L1Merge 1.4.3.2) samples
+  # extend far beyond the 1 Hz epochs, so every channel is screened on its own 25 Hz positions.
+  version_attr: L1B_CC_ProcessorVersion
+  confined_versions: ['^2\.1\.8\.']
+  vars:                                         # in 1.4.3.2 and 1.4.4.1
+    sp_lat: Latitudes_CoherentInt
+    sp_lon: Longitudes_CoherentInt
+    inc_angle: Incidence_CoherentInt
+    coherence_coef: CoherenceCoefficient        # 0..1
+    coherent_flag: WF_CoherenceFlag             # 1 if CoherenceCoefficient >= 0.6 (PM5 A.5.3)
+    norm_amplitude: NormalizedAmplitude
+    hsr_reflectivity: HighSamplingRateReflectivity   # dB; NaN on some 1.4.3.2 tracks
+  optional_vars:                                # 1.4.4.1 only, undocumented
+    selected_lag: SelectedLag                   # delay pixel 0/1/2 with the highest coherence
+    source_start_index: SourceStartIndex        # start row in CoherentMeasurements.nc IValues/QValues
+    selected_lag_amplitude: SelectedLagAmplitude   # raw counts
+    mean_iq_power: MeanIQPower                  # raw counts (power)
+    # 1 Hz values broadcast from the nearest DDM:
+    snr: DDMSNRAtPeakSingleDDM                  # dB
+    centre_pixel_snr: DDMCentrePixelSNR         # dB, floored at -40
+    centre_doppler_peak_delay_offset: CentreDopplerPeakDelayOffset   # delay pixels
+    ddm_peak_doppler_offset: DDMPeakDopplerOffset   # Doppler pixels
+    ddm_peak_delay_offset: DDMPeakDelayOffset   # delay pixels
+    antenna_gain_db: AntennaGainTowardsSpecularPoint
+    eirp_dbm: EIRP                              # dBW (file attribute says dBm)
+    low_quality: LowOverallQuality
+    low_snr: LowSNR
+    very_low_snr: VeryLowSNR
+    rfi: RFInterferenceFlag
+    direct_signal_in_ddm: DirectSignalInDDM

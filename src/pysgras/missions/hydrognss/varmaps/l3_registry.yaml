@@ -1,0 +1,33 @@
+# L3 varmap selection per product by L3 processor version (root attribute). Structure and versions:
+# docs/reference/hydrognss/notes/10_l2_inventory.md. Unknown versions use `default` with a warning.
+products:
+  SSM:
+    file_patterns: ["L3OP-SSM*.nc"]
+    detect: {L3_ProcessorName: "(?i)soil moisture"}
+    version_attr: [L3_ProcessorVersion]
+    default: l3_ssm_v2.yaml
+    entries:
+      - match: '^3\.[0-6]($|\.)'
+        varmap: l3_ssm_v1.yaml
+        checked: ["3.6"]
+      - match: '^3\.7($|\.)'
+        varmap: l3_ssm_v2.yaml
+        checked: ["3.7"]
+  FT:
+    file_patterns: ["L3OP-FT*.nc"]
+    detect: {"L3 ProcessorName": "(?i)freeze"}
+    version_attr: ["L3 ProcessorVersion"]
+    default: l3_ft_v1.yaml
+    entries:
+      - match: '^v?6\.'
+        varmap: l3_ft_v1.yaml
+        checked: [v6.2.0]
+  FB:
+    file_patterns: ["L3OP-FB.nc", "L3OP-FB*.nc"]
+    detect: {L2_ProcessorName: "(?i)biomass"}
+    version_attr: [L3_ProcessorVersion]
+    default: l3_fb_v1.yaml
+    entries:
+      - match: 'v\.?2\.'
+        varmap: l3_fb_v1.yaml
+        checked: [L3_OP_v.2.0, L3_OP_v.2.1]

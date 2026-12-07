@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    name: tests (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[all,dev]"
+      - name: Lint
+        run: ruff check src tests tools
+      - name: Test
+        run: pytest --cov=pysgras --cov-report=term-missing:skip-covered
+
+  docs:
+    name: manual pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[docs]"
+      - name: Command page matches the program
+        run: python tools/cli_reference.py --check
+      - name: Build the web manual
+        run: mkdocs build --strict
+
+  notebooks:
+    name: example notebooks on the synthetic sample
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[all,dev]"
+      - name: Sample data address
+        id: sample
+        run: python -c "import pysgras.sample as s; print('ready=' + ('yes' if s.URL else 'no'))" >> "$GITHUB_OUTPUT"
+      - name: Install the synthetic sample
+        if: steps.sample.outputs.ready == 'yes'
+        run: pysgras sample
+      - name: Run the five notebooks (stored outputs stay unchanged)
+        if: steps.sample.outputs.ready == 'yes'
+        run: jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=1800 --output-dir "$RUNNER_TEMP/notebooks" examples/0*.ipynb
+      - name: No sample address yet
+        if: steps.sample.outputs.ready != 'yes'
+        run: echo "The sample archive has no public address yet (src/pysgras/sample.py); notebooks skipped."

@@ -1,0 +1,37 @@
+# Variable map: HydroGNSS L2OP-FB.nc (IFAC forest biomass) v.1.6 -> l2_fb table.
+# Checked on HG1 2026-06-01 H06 and 2026-06-15 H06. Flags differ from v.2 (see l2_fb_v2.yaml):
+# Quality_Flag: the file description says 0 bad / 1 good, but every row with AGB has 0 and no row with AGB
+# has 1 (HG1 2026-06-01: 1964 of 1964; 06-15: 2968 of 2968), so 0 = good as in PM5 (notes 09 A47).
+# Accuracy_Flag and Uncertainty_Flag in percent (Accuracy up to 1458 seen).
+# L1Merge_ProcessorVersion in these files is the L1B-CC version (2.1.7.2), see notes 09 A38.
+product: FB
+table: l2_fb
+track_group_regex: "^[0-9]{6}$"
+group: ""
+time: {var: IntegrationMidPointTime, units: datenum}
+lat: SpecularPointLatitudes
+lon: SpecularPointLongitudes
+track_attrs: {}
+version: v1
+vars:
+  agb: {var: AGB, dtype: float32}                                   # t/ha, 0-600
+  land_cover: {var: LandCover, dtype: Int16}                        # ESA CCI class
+  subsat_lat: {var: OnBoardLatitudes, dtype: float64}               # receiver sub-satellite point
+  subsat_lon: {var: OnBoardLongitudes, dtype: float64}
+  quality: {var: Quality_Flag, codes: {0: good, 1: bad}}
+  accuracy_pct: {var: Accuracy_Flag, dtype: float32}
+  uncertainty_pct: {var: Uncertainty_Flag, dtype: float32}          # one value per track
+derived:
+  agb_valid: {from: quality, true_if: [good], and_notna: agb}
+warnings:
+  - "L2OP-FB v.1.6: L1Merge_ProcessorVersion holds the L1B-CC version"
+optional: []
+bits: {}
+empty_if_all_missing: [agb]
+version_attr: L2_ProcessorVersion
+l1_version_attrs: [L1Merge_ProcessorVersion]
+sat_attrs: [SourceNumber]
+granule_id_attrs: [FileIDCode, DataTag]
+granule_attrs: [L2_ProcessorName, L2_ProcessorVersion, L2_ProcessorCreator, L1Merge_ProcessorVersion,
+                L1a_Processor_version, L1b_Processor_version, L1B_CX_ProcessorVersion, L1B_CC_ProcessorVersion,
+                L1B_PX_ProcessorVersion, GridResolution, FirstTimeStamp, LastTimeStamp, Product_creation_time]

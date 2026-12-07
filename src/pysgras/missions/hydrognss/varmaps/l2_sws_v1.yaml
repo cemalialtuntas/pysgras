@@ -1,0 +1,38 @@
+# Variable map: HydroGNSS L2OP_SWS.nc (NOC ocean wind speed and sea ice) -> l2_sws table.
+# Checked on 'OP Beta Release 9 - v0.39' (HG1 2026-06-01, 06-15, 08-01, 10-01). Track-level variables equal
+# Channel0/Incoherent; with channels=True one row per channel (Channel<N>/Incoherent, positions and time
+# from the track level). SI (sea ice) has values also where QC_pass_flag = 0: sea_ice_qc keeps only QC-passed
+# rows. U10 is valid only where QC passes.
+product: SWS
+table: l2_sws
+version: v1
+track_group_regex: "^[0-9]{6}$"
+group: ""
+time: {var: IntegrationMidPointTime, units: datenum}
+lat: SpecularPointLat
+lon: SpecularPointLon
+track_attrs: {}
+vars:
+  u10: {var: U10, dtype: float32, missing: [-9999.0]}               # m/s
+  sea_ice: {var: SI, dtype: boolean, missing: [-99]}                # True = sea ice
+  qc_pass: {var: QC_pass_flag, dtype: boolean, missing: [-99]}      # True = OK
+channel_groups:
+  regex: "^Channel[0-9]+$"
+  sub: Incoherent
+  vars:
+    u10: {var: U10, dtype: float32, missing: [-9999.0]}
+    sea_ice: {var: SI, dtype: boolean, missing: [-99]}
+    qc_pass: {var: QC_pass_flag, dtype: boolean, missing: [-99]}
+optional: []
+bits: {}
+derived:
+  sea_ice_qc: {mask: sea_ice, where_true: qc_pass}
+empty_if_all_missing: [u10, sea_ice]
+warnings: []
+version_attr: L2_ProcessorVersion
+l1_version_attrs: [L1Merge_ProcessorVersion]
+sat_attrs: [SourceNumber]
+granule_id_attrs: [FileIDCode, DataTag]
+granule_attrs: [Name, L2_ProcessorVersion, L1Merge_ProcessorVersion, L1a_ProcessorVersion, L1b_ProcessorVersion,
+                L1B_CX_ProcessorVersion, L1B_CC_ProcessorVersion, L1B_PX_ProcessorVersion, FirstTimeStamp,
+                LastTimeStamp, date_created]

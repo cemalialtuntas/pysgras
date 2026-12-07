@@ -1,0 +1,250 @@
+# Variables of metadata_L1_merged.nc as seen in FILE (HG1 2026-08-01 H06, L1Merge 1.4.4.1),
+# with documented units (PM5 Appendix A) where they matter. Generated from the structure of a real file (pysgras inspect), then checked.
+# fields: dtype, unit_file (units attribute), unit_doc, proc (L1a, L1b, L1B-PX, L1B-CX, L1B-CC),
+#         pysgras (canonical column or flag bit), documented (false = not in PM5), desc (file attribute)
+groups:
+  root:
+    path: "/"
+    variables:
+      DateTime: {dtype: ">f4", documented: false}
+      IntegrationMidPointTime: {dtype: "float64", unit_file: "The number of days from January 0, 0000", unit_doc: "days since 0000-01-00 (UTC)", proc: L1a, pysgras: time}
+      IntegrationMidPointTimeGPSWeeks: {dtype: "int16"}
+      IntegrationMidPointTimeInGPSSeconds: {dtype: "float64"}
+      IntegrationStartTime: {dtype: "int64"}
+      IntegrationEndTime: {dtype: "int64"}
+      ClockStatus: {dtype: "uint8", enum_file: "0:Uncorrected,1:SignalOnlyCorrection"}
+      ClockErrorRate: {dtype: "float32", unit_file: "Hz"}
+      PositionFixValidity: {dtype: "uint8", enum_file: "0:NoNavigation,1:Fix2D,2:Fix3D"}
+      NavigationValidity: {dtype: "uint8", enum_file: "0:NoSatellites,1:NoFix,2:Fix3", documented: false}
+      ReceiverPositionX: {dtype: "float64", unit_file: "m"}
+      ReceiverPositionY: {dtype: "float64", unit_file: "m"}
+      ReceiverPositionZ: {dtype: "float64", unit_file: "m"}
+      ReceiverVelocityX: {dtype: "float64", unit_file: "m/s"}
+      ReceiverVelocityY: {dtype: "float64", unit_file: "m/s"}
+      ReceiverVelocityZ: {dtype: "float64", unit_file: "m/s"}
+      ReceiverSubSatLatitude: {dtype: "float64", unit_file: "degrees", unit_doc: "deg", proc: L1a}
+      ReceiverSubSatLongitude: {dtype: "float64", unit_file: "degrees", unit_doc: "deg", proc: L1a}
+      ReceiverPositionSource: {dtype: "uint8", enum_file: "0:Predicted,1:Measured"}
+      GDOP: {dtype: "float32"}
+      TimeDiffToClosestPVT: {dtype: "float32", unit_file: "seconds"}
+      AttitudeRoll: {dtype: "float32", unit_file: "degrees"}
+      AttitudePitch: {dtype: "float32", unit_file: "degrees"}
+      AttitudeYaw: {dtype: "float32", unit_file: "degrees"}
+      AttitudeUncertaintyRoll: {dtype: "float32", unit_file: "degrees"}
+      AttitudeUncertaintyPitch: {dtype: "float32", unit_file: "degrees"}
+      AttitudeUncertaintyYaw: {dtype: "float32", unit_file: "degrees"}
+      StarTrackerBlindingFlag: {dtype: "uint16", unit_file: "0 if blinded, 1 otherwise"}
+      AttitudeSource: {dtype: "int16", enum_file: "0:OnboardFromReSIStatus,1:Platfor"}
+      InEclipse: {dtype: "int16", unit_file: "0:Sunlit,1:InEclipse"}
+      InternalTemperatures0: {dtype: "float32", unit_file: "degrees Celsius", desc: "LHCP_NADIR_LNA_TEMPERATURE"}
+      InternalTemperatures1: {dtype: "float32", unit_file: "degrees Celsius", desc: "RHCP_NADIR_LNA_TEMPERATURE"}
+      InternalTemperatures2: {dtype: "float32", unit_file: "degrees Celsius", desc: "ZENITH_LNA_TEMPERATURE"}
+      InternalTemperatures3: {dtype: "float32", unit_file: "degrees Celsius", desc: "RECEIVER_FRONT_END0_TEMPERATURE"}
+      InternalTemperatures4: {dtype: "float32", unit_file: "degrees Celsius", desc: "RECEIVER_FRONT_END1_TEMPERATURE"}
+      InternalTemperatures5: {dtype: "float32", unit_file: "degrees Celsius", desc: "ZENITH_ANTENNA_TEMPERATURE"}
+      InternalTemperatures6: {dtype: "float32", unit_file: "degrees Celsius", desc: "NADIR_ANTENNA_TEMPERATURE"}
+      ActiveTracks0: {dtype: "int32"}
+      ActiveTracks1: {dtype: "int32"}
+      ActiveTracks2: {dtype: "int32"}
+      ActiveTracks3: {dtype: "int32"}
+      ActiveTracks4: {dtype: "int32"}
+      ActiveTracks5: {dtype: "int32"}
+      ActiveTracks6: {dtype: "int32"}
+      ActiveTracks7: {dtype: "int32"}
+      NumberOfTracks: {dtype: "int16", desc: "The number of active tracks at each epoch"}
+      RxTemperature: {dtype: "float64", unit_file: "Kelvin", unit_doc: "K", proc: L1a}
+      ADCPercentagePositiveZenith: {dtype: "float32", unit_file: "%"}
+      ADCPercentageMagnitudeZenith: {dtype: "float32", unit_file: "%"}
+      NadirLHCPBlackBodySwitchStatus: {dtype: "int16", unit_file: "0:DDM data,1:Black Body"}
+      NadirRHCPBlackBodySwitchStatus: {dtype: "int16", unit_file: "0:DDM data,1:Black Body"}
+      ZenithRHCPBlackBodySwitchStatus: {dtype: "int16", unit_file: "0:DDM data,1:Black Body"}
+  track:
+    path: "/<track>"
+    variables:
+      DateTimeTrack: {dtype: ">f4", documented: false}
+      IntegrationMidPointTime: {dtype: "float64", unit_file: "C", unit_doc: "days since 0000-01-00 (UTC)", proc: L1a, pysgras: time}
+      GNSSBroadcastPositionX: {dtype: "float64", unit_file: "m"}
+      GNSSBroadcastPositionY: {dtype: "float64", unit_file: "m"}
+      GNSSBroadcastPositionZ: {dtype: "float64", unit_file: "m"}
+      GNSSBroadcastVelocityX: {dtype: "float64", unit_file: "m/s"}
+      GNSSBroadcastVelocityY: {dtype: "float64", unit_file: "m/s"}
+      GNSSBroadcastVelocityZ: {dtype: "float64", unit_file: "m/s"}
+      OnBoardReflectionHeight: {dtype: "float32", unit_file: "m"}
+      OnBoardDemHeight: {dtype: "float32", unit_file: "m"}
+      OnBoardGeoidHeight: {dtype: "float32", unit_file: "m"}
+      OnBoardSpecularPointPositionX: {dtype: "float64", unit_file: "m"}
+      OnBoardSpecularPointPositionY: {dtype: "float64", unit_file: "m"}
+      OnBoardSpecularPointPositionZ: {dtype: "float64", unit_file: "m"}
+      OnBoardSpecularPointLat: {dtype: "float32", unit_file: "degrees"}
+      OnBoardSpecularPointLon: {dtype: "float32", unit_file: "degrees"}
+      OnBoardDelayReferencedToDirectGeom: {dtype: "float32", unit_file: "ns"}
+      OnBoardAtmosphericDelayL1E1: {dtype: "float32", unit_file: "ns"}
+      OnBoardAtmosphericDelayL5E5: {dtype: "float32", unit_file: "ns"}
+      TransmitterPositionX: {dtype: "float64", unit_file: "m"}
+      TransmitterPositionY: {dtype: "float64", unit_file: "m"}
+      TransmitterPositionZ: {dtype: "float64", unit_file: "m"}
+      TransmitterVelocityX: {dtype: "float64", unit_file: "m/s"}
+      TransmitterVelocityY: {dtype: "float64", unit_file: "m/s"}
+      TransmitterVelocityZ: {dtype: "float64", unit_file: "m/s"}
+      TxAzimuthTowardsSP: {dtype: "float32", unit_file: "m/s", unit_doc: "deg", proc: L1b}
+      TxElevationTowardsSP: {dtype: "float32", unit_file: "m/s", unit_doc: "deg", proc: L1b}
+      SpecularPointPositionX: {dtype: "float64", unit_file: "m"}
+      SpecularPointPositionY: {dtype: "float64", unit_file: "m"}
+      SpecularPointPositionZ: {dtype: "float64", unit_file: "m"}
+      SpecularPointLat: {dtype: "float32", unit_file: "degrees", unit_doc: "deg", proc: L1b, pysgras: sp_lat}
+      SpecularPointLon: {dtype: "float32", unit_file: "degrees", unit_doc: "deg", proc: L1b, pysgras: sp_lon}
+      ReflectionHeight: {dtype: "float32", unit_file: "m", unit_doc: "m above WGS-84", proc: L1b, pysgras: reflection_height}
+      DelayReferencedToDirectGeom: {dtype: "float64", unit_file: "ns"}
+      AtmosphericDelayL1E1: {dtype: "float64", unit_file: "ns"}
+      AtmosphericDelayL5E5: {dtype: "float64", unit_file: "ns"}
+      SpecularPathRangeOffset: {dtype: "float64", unit_file: "ns", unit_doc: "ns", proc: L1b}
+      SPIncidenceAngle: {dtype: "float32", unit_file: "degrees", unit_doc: "deg", proc: L1b, pysgras: inc_angle}
+      SPSlopeAlphaAngle: {dtype: "float32", unit_file: "degrees"}
+      SPSlopeAspectAngle: {dtype: "float32", unit_file: "degrees"}
+      SPSlopeSPDisplacementX: {dtype: "float32", unit_file: "m"}
+      SPSlopeSPDisplacementY: {dtype: "float32", unit_file: "m"}
+      SPSlopeRangeDisplacement: {dtype: "float32", unit_file: "m"}
+      SPElevationORF: {dtype: "float32", unit_file: "degrees"}
+      SPAzimuthORF: {dtype: "float32", unit_file: "degrees"}
+      SPElevationARF: {dtype: "float32", unit_file: "degrees"}
+      SPAzimuthARF: {dtype: "float32", unit_file: "degrees"}
+      LandType: {dtype: "uint32", unit_file: "flag", unit_doc: "CCI code", proc: L1b, pysgras: land_type}
+      SnowIceCover: {dtype: "uint32", unit_file: "flag", unit_doc: "NSIDC code", proc: L1b, pysgras: snow_ice}
+      CoastProximity: {dtype: "float32", unit_file: "km", unit_doc: "km, <0 land", proc: L1b, pysgras: coast_km}
+  channel:
+    path: "/<track>/Channel<FE>"
+    variables:
+      IntegrationMidPointTime: {dtype: "float64", unit_file: "The number of days from January 0, 0000", unit_doc: "days since 0000-01-00 (UTC)", proc: L1a, pysgras: time}
+      CurrentZTCChannel: {dtype: "uint32", documented: false}
+  Incoherent:
+    path: "/<track>/Channel<FE>/Incoherent"
+    variables:
+      IntegrationMidPointTime: {dtype: "float64", unit_file: "The number of days from January 0, 0000", unit_doc: "days since 0000-01-00 (UTC)", proc: L1a, pysgras: time}
+      ADCPercentagePositive: {dtype: "float32", unit_file: "%"}
+      ADCOffset: {dtype: "float32", unit_file: "LSB"}
+      ADCPercentageMagnitude: {dtype: "float32", unit_file: "%"}
+      DDMOutputNumericalScaling: {dtype: "float64", unit_file: "Power Counts", unit_doc: "power counts (max pixel before 16-bit scaling)", proc: L1a}
+      FrontEndRFGainCode: {dtype: "uint16"}
+      FrontEndIFCoarseGainCode: {dtype: "uint16"}
+      FrontEndIFFineGainCode: {dtype: "uint16"}
+      DDMInterferenceMetricPeakDelayWidth: {dtype: "float64", documented: false}
+      AntennaGainTowardsSpecularPoint: {dtype: "float32", unit_file: "dB", unit_doc: "dB(i)", proc: L1b, pysgras: antenna_gain_db}
+      AntennaGainRangeMin: {dtype: "float32", unit_file: "dB"}
+      AntennaGainRangeMax: {dtype: "float32", unit_file: "dB"}
+      DDMPixelValueNoise: {dtype: "float64", unit_file: "Power Counts", unit_doc: "power counts", proc: L1b, pysgras: noise_pixel}
+      NoiseRows: {dtype: "float64", unit_doc: "rows", proc: L1b}
+      MeanNoise: {dtype: "float64", unit_file: "Power Counts", unit_doc: "power counts", proc: L1b, pysgras: noise_mean}
+      NoiseKurtosis: {dtype: "float64", unit_doc: "1 (excess kurtosis)", proc: L1b, pysgras: noise_kurtosis}
+      MeanNoiseHighDoppler: {dtype: "float64", unit_file: "Power Counts"}
+      DDMMaxPixelBounded: {dtype: "float64", unit_file: "Power Counts", unit_doc: "power counts", proc: L1b}
+      DDMSNRAtPeakSingleDDM: {dtype: "float64", unit_file: "dB", unit_doc: "dB, 10log10(P/N-1)", proc: L1b, pysgras: snr}
+      MeasuredReflectedSignalPower: {dtype: "float64", unit_file: "dB", unit_doc: "dBW", proc: L1b, pysgras: reflected_power_db}
+      EIRP: {dtype: "float64", unit_file: "dBm", unit_doc: "dBW (file says dBm)", proc: L1b, pysgras: eirp_dbm}
+      EIRP_CM1: {dtype: "float64", unit_file: "dBm", unit_doc: "dBW", proc: L1b}
+      EIRP_CM2: {dtype: "float64", unit_file: "dBm", unit_doc: "dBW", proc: L1b}
+      EIRP_CM3: {dtype: "float64", unit_file: "dBm", unit_doc: "dBW", proc: L1b}
+      ReflectionCoefficientAtSP: {dtype: "float64", unit_file: "dB", unit_doc: "dB", proc: L1b, pysgras: reflectivity}
+      ReflectionCoefficientAtSP_CM1: {dtype: "float64", unit_file: "dB"}
+      ReflectionCoefficientAtSP_CM3: {dtype: "float64", unit_file: "dB"}
+      ReflectionCoefficientUnbounded: {dtype: "float64", unit_file: "dB"}
+      Sigma0: {dtype: "float64", unit_file: "dB", unit_doc: "m2/m2 (file says dB)", proc: L1b, pysgras: nbrcs}
+      Sigma0_CM1: {dtype: "float64", unit_file: "dB"}
+      Sigma0_CM3: {dtype: "float64", unit_file: "dB"}
+      Sigma0Area: {dtype: "float64", unit_file: "m2", unit_doc: "m2", proc: L1b}
+      SystemGainBBNadir: {dtype: "float64", unit_file: "dB"}
+      SystemGainBBCompNadir: {dtype: "float64", unit_file: "dB"}
+      SystemGainAGCCompNadir: {dtype: "float64", unit_file: "dB"}
+      ReceiverFrontEndGainSettingNadir: {dtype: "float64", unit_file: "dB"}
+      ReceiverFrontEndGainSettingNadirBB: {dtype: "float64", unit_file: "dB", documented: false}
+      AntennaTemperatureNadir: {dtype: "float64", unit_file: "dB", unit_doc: "K (file says dB)", proc: L1b, pysgras: ant_temp_nadir}
+      AntennaTemperatureExternalReference: {dtype: "float32", unit_file: "K"}
+      SystemGainExternalReference: {dtype: "float32", unit_file: "K"}
+      SystemGainSourceFlagNadir: {dtype: "uint8"}
+      RxTemperatureNadir: {dtype: "float64", unit_file: "K", unit_doc: "K", proc: L1b}
+      GnssTransmitterGainTowardsRx: {dtype: "float64", unit_file: "dB", documented: false}
+      GnssTransmitterGainTowardsSP: {dtype: "float64", unit_file: "dB"}
+      DirectSignalInDDM: {dtype: "uint8", pysgras: direct_signal_in_ddm}
+      LowAGSP: {dtype: "uint8", pysgras: low_agsp}
+      LowSNR: {dtype: "uint8", pysgras: low_snr}
+      VeryLowSNR: {dtype: "uint8", pysgras: very_low_snr}
+      HighNoiseKurtosis: {dtype: "uint8", pysgras: high_noise_kurtosis}
+      RFInterferenceFlag: {dtype: "uint8", pysgras: rfi, documented: false}
+      LowOverallQuality: {dtype: "uint8", pysgras: low_quality}
+      DelayAxis: {dtype: "float64", unit_file: "Pixels", documented: false}
+      DopplerAxis: {dtype: "float64", unit_file: "Pixels", documented: false}
+      PowerSpreadRatio: {dtype: "float32", unit_doc: "1", proc: L1B-CX, pysgras: coherence}
+      Coherency: {dtype: "int16", unit_file: "-1:Unknown,0:Incoherence,1:Coherence", unit_doc: "-1/0/1", proc: L1B-CX, pysgras: coherency}
+      DDMPeakOffsetDistance: {dtype: "uint16", unit_file: "Pixels", unit_doc: "pixels", proc: L1B-CX}
+      PSRQualityFlags: {dtype: "uint16", unit_file: "1:Bad,0:Good", proc: L1B-CX, pysgras: psr_bad, documented: false}
+      SI_flag: {dtype: "int8", proc: L1B-PX, pysgras: px_sea_ice, desc: "Sea-Ice Flag"}
+      CA_flag: {dtype: "int8", proc: L1B-PX, pysgras: px_correlator_anomaly, desc: "Correlator Anomaly Flag"}
+      RFI_flag: {dtype: "int8", proc: L1B-PX, pysgras: px_rfi, desc: "Radio Frequency Interference flag"}
+      QC_pass_flag: {dtype: "int8", proc: L1B-PX, pysgras: px_qc_fail, desc: "QC Pass Flag"}
+      Sigma0_CM2: {dtype: "float32", unit_doc: "dB, arbitrary offset", proc: L1B-PX, pysgras: nbrcs_px, desc: "Sigma0 (Scattering Coefficient)"}
+      ReflectionCoefficientAtSP_CM2: {dtype: "float32", unit_doc: "dB, arbitrary offset", proc: L1B-PX, pysgras: reflectivity_px, desc: "Gamma (Reflectivity Coefficient)"}
+      TEC: {dtype: "float32", unit_doc: "dB, arbitrary offset", proc: L1B-PX, desc: "Transmitter End Correction"}
+      REC: {dtype: "float32", unit_doc: "dB, arbitrary offset", proc: L1B-PX, desc: "Receiver End Correction"}
+  Coherent:
+    path: "/<track>/Channel<FE>/Coherent"
+    variables:
+      Time_Coh: {dtype: ">f4", proc: L1B-CC, documented: false}
+      PercentageCoherenceCoefficient: {dtype: "float32", proc: L1B-CC}
+      Time_CoherentInt: {dtype: "float64", proc: L1B-CC}
+      CoherenceCoefficient: {dtype: "float32", unit_doc: "0..1", proc: L1B-CC}
+      SelectedLag: {dtype: "int16", proc: L1B-CC, documented: false}
+      SourceStartIndex: {dtype: "int32", proc: L1B-CC, documented: false}
+      SelectedLagAmplitude: {dtype: "float32", proc: L1B-CC, documented: false}
+      MeanIQPower: {dtype: "float32", proc: L1B-CC, documented: false}
+      NormalizedAmplitude: {dtype: "float32", proc: L1B-CC}
+      HighSamplingRateReflectivity: {dtype: "float32", proc: L1B-CC}
+      WF_CoherenceFlag: {dtype: "int16", proc: L1B-CC}
+      Latitudes_CoherentInt: {dtype: "float32", proc: L1B-CC}
+      Longitudes_CoherentInt: {dtype: "float32", proc: L1B-CC}
+      Incidence_CoherentInt: {dtype: "float32", proc: L1B-CC}
+      DDMSNRAtPeakSingleDDM: {dtype: "float32", unit_file: "broadcast from nearest parent power DDM", unit_doc: "dB, 10log10(P/N-1)", proc: L1b, pysgras: snr}
+      LowOverallQuality: {dtype: "uint8", unit_file: "broadcast from nearest parent power DDM", proc: L1B-CC, pysgras: low_quality}
+      LowSNR: {dtype: "uint8", unit_file: "broadcast from nearest parent power DDM", proc: L1B-CC, pysgras: low_snr}
+      VeryLowSNR: {dtype: "uint8", unit_file: "broadcast from nearest parent power DDM", proc: L1B-CC, pysgras: very_low_snr}
+      RFInterferenceFlag: {dtype: "uint8", unit_file: "broadcast from nearest parent power DDM", proc: L1B-CC, pysgras: rfi, documented: false}
+      DirectSignalInDDM: {dtype: "uint8", unit_file: "broadcast from nearest parent power DDM", proc: L1B-CC, pysgras: direct_signal_in_ddm}
+      AntennaGainTowardsSpecularPoint: {dtype: "float32", unit_file: "dB; broadcast from nearest parent power DDM", unit_doc: "dB(i)", proc: L1b, pysgras: antenna_gain_db}
+      EIRP: {dtype: "float32", unit_file: "dBm; broadcast from nearest parent power DDM", unit_doc: "dBW (file says dBm)", proc: L1b, pysgras: eirp_dbm}
+      DDMCentrePixelSNR: {dtype: "float32", unit_file: "dB", proc: L1B-CC, documented: false, desc: "SNR of the DDM geometric-centre pixel (doppler & delay array centre), broadcast from the nearest par"}
+      CentreDopplerPeakDelayOffset: {dtype: "int16", unit_file: "delay pixels", proc: L1B-CC, documented: false, desc: "signed delay-pixel offset of the centre-doppler slice peak from the DDM centre delay bin (argmax(DDM"}
+      DDMPeakDopplerOffset: {dtype: "int16", unit_file: "doppler pixels", proc: L1B-CC, documented: false, desc: "signed doppler-pixel offset of the DDM global 2D peak (argmax over the whole DDM) from the DDM centr"}
+      DDMPeakDelayOffset: {dtype: "int16", unit_file: "delay pixels", proc: L1B-CC, documented: false, desc: "signed delay-pixel offset of the DDM global 2D peak (argmax over the whole DDM) from the DDM centre"}
+renamed_vs_doc:
+  PSRQualityFlags: DDMPeakQualityFlags
+  IntegrationMidPointTimeInGPSSeconds: IntegrationMidPointTimeGPSSeconds
+not_in_file_but_documented: [HighIncidenceAngle, GNSSTransmitterYaw, TxAzimuthTowardsRx, TxElevationTowardsRx]
+attributes:                      # FILE names; meaning in ../notes/02_l1_structure.md
+  root: [Name, L1Merge_date_created, L1Merge_ProcessorVersion, L1a_date_created, License, FileIDCode,
+         DataTag, SourceConstellation, SourceNumber, ProcessingType, L1a_ProcessorVersion, FPGAVersion,
+         SoftwareReceiverVersion, IncoherentMeasurementFrequency, GpsUTCOffset, FirstTimeStamp,
+         LastTimeStamp, L1b_date_created, L1b_ProcessorVersion, BoundingBoxDelay, BoundingBoxDoppler,
+         SizeOfNoiseCorners, NumberOfNoiseDDMs, LowAGSPThreshold, LowSNRThreshold, VeryLowSNRThreshold,
+         HighNoiseKurtosisThreshold, L1B_CX_Comment, L1B_CX_Creator, L1B_CX_ProcessorName,
+         L1B_CX_ProcessorVersion, L1B_CX_date_created, L1B_CC_ProcessorVersion, L1B_CC_date_created,
+         L1B_PX_date_created, L1B_PX_ProcessorVersion]
+  track: [TrackID, DataTag, ReflectionChannelNumberList, MasterNavChannelNumber, GNSSConstellation,
+          PRN, SVN, GnssBlock, AllocationMode]
+  channel: [ChannelID, TrackID, SignalFrequency, SignalPolarisation, TrackingMode, FrontEnd,
+            SamplingFrequency, FrontEndGainMode, FrontEndGainControlSetting, LNASwitchStatus,
+            NumberOfZTCChannelReallocations]
+  Incoherent: [DelayResolution, CodeDelaySpacingSamplesBetweenPixels, DopplerResolution,
+               IncoherentIntegrations, NumberOfDelayPixels, NumberOfDopplerPixels,
+               TrackingOffsetDelayNs, TrackingOffsetDelayInPixels, TrackingOffsetDopplerHz,
+               TrackingOffsetDopplerInPixels]
+  Coherent: [CoherentIntegrationTime, NumberOfPixelsInMeasurementGroup, OutputBitsPerPixel,
+             CurrentSpacingBetweenCoherentPixels, SamplingFrequencyHz, TrackingOffsetDelayNs,
+             TrackingOffsetDopplerHz]
+versions:                        # see ../notes/09_discrepancies.md section C
+  "1.4.3.2":
+    only_here: {track: [HighIncidenceAngle], root_attrs: [HighIncidenceAngleThreshold]}
+    missing: {root: [NavigationValidity], Incoherent: [ReceiverFrontEndGainSettingNadirBB],
+              Coherent: [SelectedLag, SourceStartIndex, SelectedLagAmplitude, MeanIQPower, DDMCentrePixelSNR,
+                         CentreDopplerPeakDelayOffset, DDMPeakDopplerOffset, DDMPeakDelayOffset,
+                         DDMSNRAtPeakSingleDDM, LowOverallQuality, LowSNR, VeryLowSNR, RFInterferenceFlag,
+                         DirectSignalInDDM, AntennaGainTowardsSpecularPoint, EIRP]}
+  "1.4.4.1": {reference: true}
+

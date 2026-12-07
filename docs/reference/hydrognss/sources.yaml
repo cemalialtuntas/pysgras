@@ -1,0 +1,116 @@
+# HydroGNSS reference documents. Downloaded 2026-11-27 from
+# https://www.hydrognss.org/resources/documentation/
+# Local copies (git-ignored): reference/raw/hydrognss/<file>
+documents:
+  PM5:
+    title: HydroGNSS PDGS Product Manual
+    org: SSTL
+    ref: "00729123"
+    version: "5.0"
+    date: 2026-03-12
+    pages: 117
+    file: SSTL_00729123_PDGS_Product_Manual_v5.0.pdf
+    md5: c7eaf70adfc107db7773df51eb2ec576
+    note: Main format reference (Appendix A). Cites L1 ATBD 11.0 as AD-2.
+  L1ATBD12:
+    title: Scout-2 HydroGNSS L1 Algorithm Theoretical Baseline Document
+    org: SSTL
+    ref: "00655831"
+    version: "12.0"
+    date: 2026-01-21
+    pages: 50
+    file: SSTL_00655831_L1_ATBD_r12.0.pdf
+    md5: 5ee4f0020e406e7bad11f91c01715847
+    original_name: 6adf8395-f829-4014-9d19-cd452caf0b98.pdf
+  PXATBD3:
+    title: "HydroGNSS A-Posteriori L1 Calibration Processors L1B-OP-PX(-L) ATBD"
+    org: NOC
+    version: "3.0"
+    date: 2026-02-27
+    pages: 20
+    file: NOC_L1B-OP-PX_ATBD_v3.0.pdf
+    md5: 5355f363a1569acbf35fb3e050bc3bd3
+    original_name: 43281fba-1c79-497a-b424-3118010e5f77.pdf
+    note: Corresponds to L1B-PX Beta R7 (files seen use Beta R9 v0.39).
+  IEECATBD47:
+    title: ATBD of HydroGNSS L2OP Surface Inundation and L1OP_CC/CX processors
+    org: IEEC / ICE-CSIC
+    ref: HydroGNSS-IEEC_L2OPSI-ATBD (SSTL 00649719)
+    version: "4.7"
+    date: 2024-11-12
+    pages: 58
+    file: IEEC_L2OP-SI_L1B-CX-CC_ATBD_v4.7.pdf
+    md5: 558dffc73ffb09c34ae9055339fabe9d
+    original_name: ae9a832f-0ac2-41b8-ba03-64483d529132.pdf
+  SSMATBD29:
+    title: Level 2 Soil Moisture Operational Processor (L2OP-SSM) ATBD
+    org: Sapienza CRAS
+    ref: CRAS-ATBD/6.2025 (SSTL 00649693)
+    version: "2.9"
+    date: 2025-06-10
+    pages: 44
+    file: CRAS_L2OP-SSM_ATBD_r2.9.pdf
+    md5: 8cbfb7bfcc0e7fa4fb4632099c419021
+    original_name: 5a6ca431-a765-44fe-aeab-645f705358b9.pdf
+  FTATBD31:
+    title: ATBD L2FT, L3FT and L3FTR processors
+    org: FMI
+    ref: FMI-ATBD-012 (SSTL 00649720)
+    version: "3.1"
+    date: 2024-11-08
+    pages: 28
+    file: FMI_L2-L3_FT_ATBD_i3.1.pdf
+    md5: 07a42add0646ef098b8da668c48851b0
+    original_name: 385c46d9-2169-426e-88f5-8fdef6b7dbee.pdf
+  FBATBD160:
+    title: ATBD L2/L3 PP/OP FB processor
+    org: IFAC-CNR
+    ref: IFAC-ATBD-L2/L3-PP/OP-FB_v160 (SSTL 00655639)
+    version: "1.6.0"
+    date: 2025-05-10
+    pages: 23
+    file: IFAC_L2-L3_FB_ATBD_v1.6.0.pdf
+    md5: dcfc9ca0e78568f6c0d3930f404a7af4
+    original_name: 9aa3efed-84d7-42d7-a4c9-5d4e084be9c2.pdf
+  SWSATBD21:
+    title: Ocean Surface Wind Speed and Sea Ice Extent Processor L2-OP-SWS ATBD
+    org: NOC
+    version: "2.1"
+    date: 2026-02-27
+    pages: 19
+    file: NOC_L2-OP-SWS_ATBD_v2.1.pdf
+    md5: 5b0edf80c6e37c1eeed7e53bb4d03cca
+    original_name: d2e33d43-de81-4d99-9bfe-195652a85bd1.pdf
+  MRD3:
+    title: Scout-2 HydroGNSS Mission Requirements Document
+    org: SSTL / ESA
+    ref: "00632438"
+    version: "3.0"
+    date: 2024-02
+    pages: 36
+    file: SSTL_00632438_MRD_v3.0.pdf
+    md5: fa26ba0a26932b0a42cff2e0581b27a2
+  ANT_FM1_NADIR:
+    title: HydroGNSS antenna pattern, PFM (FM1) nadir, installed (CCDB format)
+    format: xlsx
+    file: hydrognss-antenna-pattern-pfm-fm1-nadir-installed-ccdb-format.xlsx
+    md5: e5c6268fb43e8e635e31f7e07421e452
+  ANT_FM2_NADIR:
+    title: HydroGNSS antenna pattern, FM2 nadir, installed (CCDB format)
+    format: xlsx
+    file: hydrognss-antenna-pattern-fm2-nadir-installed-ccdb-format.xlsx
+    md5: b38e4af8867571960b34595e5847ac94
+  ANT_EQM_ZENITH:
+    title: HydroGNSS antenna pattern, EQM zenith installed on SQM propbox (CCDB format)
+    format: xlsx
+    file: hydrognss-antenna-pattern-eqm-zenith-installed-on-sqm-propbox-ccdb-format.xlsx
+    md5: f1d365185521f1f4edf269766917c9b5
+
+observations:
+  FILE:
+    product: HydroGNSS-1/L1A_L1B/2026-08/01/H06/metadata_L1_merged.nc
+    versions: {L1Merge: 1.4.4.1, L1a: 1.4.4.0, L1b: 1.4.4.0, L1B_PX: "OP Beta Release 9 - v0.39",
+               L1B_CX: 2.1.5.4, L1B_CC: 2.1.8.7}
+    source: structure listed with pysgras inspect
+  DATA:
+    product: extracted points, Iberia, HG1+HG2 2026-08-01..03, 11 granules, 9926 rows

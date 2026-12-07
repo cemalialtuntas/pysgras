@@ -1,0 +1,55 @@
+# Nominal DDM / ZTC configuration and L1b processing settings.
+# Prefer per-file attributes; these values are for checks and defaults.
+sampling_frequency_hz: 53.0e6                 # FILE SamplingFrequency; PM5 "53 MHz TBC"
+coherent_integration_ms: 4                    # PM5 Table 5-4
+incoherent_integrations: 250                  # FILE IncoherentIntegrations
+output_rate_hz: 1
+n_delay: 52                                   # FILE NumberOfDelayPixels (TDS-1/CYGNSS 128)
+n_doppler: 20                                 # FILE NumberOfDopplerPixels
+doppler_index: [-10, 9]                       # L1ATBD12 B.1; Doppler_Hz = D*res - TrackingOffsetDopplerHz
+doppler_resolution_hz: 125.0
+bands:
+  L1E1: {samples_per_pixel: 12, delay_resolution_ns: 226.4151, chip_rate_mcps: 1.023,
+         code_length_chips: {GPS_L1: 1023, GALILEO_E1: 4092}, code_period_ms: {GPS_L1: 1, GALILEO_E1: 4},
+         file_tracking_offset_delay_px: 25.16, file_tracking_offset_delay_ns: 5696.85}
+  L5E5: {samples_per_pixel: 4, delay_resolution_ns: 75.4717, chip_rate_mcps: 10.23,
+         code_length_chips: 10230, code_period_ms: 1,
+         file_tracking_offset_delay_px: 25.48, file_tracking_offset_delay_ns: 1923.29}
+tracking_point:
+  row_formula: "TrackingOffsetDelayNs/DelayResolution - SpecularPathRangeOffset/DelayResolution"
+  doc_expectation: "one quarter below the top (L1ATBD12 3.2.2.1)"
+  file: "about row 25 of 52 (middle)"
+  file_tracking_offset_doppler_hz: -64.0
+storage:
+  file: DDMs.nc
+  path: "/<track>/Channel<FE>/Incoherent/DDM"
+  dtype: uint16
+  file_dims: [time, doppler, delay]
+  doc_dims: [delay, doppler, time]
+  restore_counts: "DDM / 65535 * DDMOutputNumericalScaling (metadata, same track/channel/epoch)"
+noise:                                        # L1ATBD12 3.2.4.2
+  rows_above_tracking_point_excluded: 5       # nominal; rows 0 .. row_sp-5
+  SizeOfNoiseCorners: {doc: 6, file: 10}
+  NumberOfNoiseDDMs: {doc: 5, file: 5}        # before and after
+  kurtosis: sample excess kurtosis
+bounding_box:                                 # L1ATBD12 3.2.2.1
+  BoundingBoxDelay_ns: 5360                   # FILE; PM5 says ms, ATBD says microseconds
+  BoundingBoxDoppler_hz: 2500
+  delay_split: {above: 0.1, below: 0.9, min_rows_above: 1}
+  doppler_split: symmetric
+  pixels_L1E1: {delay: 24, doppler: 20}
+  pixels_L5E5: {delay: 52, doppler: 20}
+psr_cx:                                       # IEECATBD47 4.1.2
+  peak: argmax whole DDM
+  zone: {doppler_hz: 2500, delay_ns: 1995.625}
+  inner: {doppler_hz: 1000, delay_ns: 250}
+  coherent_threshold: 2.0
+coherent_channel:
+  rate_hz: 250
+  lags: 3
+  CurrentSpacingBetweenCoherentPixels_file: 0
+  cc_integration_ms: 40                       # 10 x 4 ms -> 25 Hz
+  cc_threshold: 0.6
+blackbody_cadence:
+  PM5: {nadir: "5 s every 10 min", zenith: "5 s every 100 min"}
+  L1ATBD12_3.1.2: {nadir: "every 100 min", zenith: "every 10 min"}   # swapped; 3.2.4 agrees with PM5

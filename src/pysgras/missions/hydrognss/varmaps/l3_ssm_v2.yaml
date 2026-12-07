@@ -1,0 +1,63 @@
+# Variable map: HydroGNSS L3OP-SSM.nc (Sapienza SMART, daily, both satellites) -> PySGRAS l3_ssm table.
+# Checked on L3 processor 3.7 (2026-10-01). One group "000000": per-cell 1D variables (NumberOfPoints)
+# and SoilMoistureMap (2D crop of EASE-Grid 2.0 global 25 km). Points are the finite map cells in
+# row-major order. The group attributes are swapped in L3: TopLeftColumn - 1 is the row offset and
+# TopLeftRow - 1 the column offset of the crop (checked on every cell of 2026-08-01 and 2026-10-01;
+# in L2 they are used as named). 3.7: the 32-bit word is SSMQuality, QualityFlag is the mode of the
+# L1b LowOverallQuality in the cell, NumIntegratedSPs_LHCP5 added.
+product: SSM
+kind: cells
+table: l3_ssm
+version: v2
+group: "000000"
+grid: ease2-25km
+map_var: SoilMoistureMap
+row_offset_attr: TopLeftColumn     # swapped in L3, see above
+col_offset_attr: TopLeftRow
+time: {var: MeanObservationTime, units: datenum}
+lat: DataMeanLatitude
+lon: DataMeanLongitude
+vars:
+  ssm: {var: SoilMoisture, dtype: float32, scale: 0.01}       # m3/m3
+  uncertainty_db: {var: Uncertainty, dtype: float32, missing: [9.969209968386869e+36]}
+  refl_lhcp_db: {var: Reflectivity_LHCP_dB, dtype: float32}
+  refl_rhcp_db: {var: Reflectivity_RHCP_dB, dtype: float32}
+  n_sp_lhcp: {var: NumIntegratedSPs_LHCP, dtype: Int16}
+  n_sp_rhcp: {var: NumIntegratedSPs_RHCP, dtype: Int16}
+  agb: {var: AboveGroundBiomass, dtype: float32}
+  dem_elev: {var: DEM_elevation, dtype: float32}
+  dem_slope: {var: DEM_slope, dtype: float32}
+  land_cover: {var: LandUseLandCover, dtype: Int16}
+  n_sp_l5: {var: NumIntegratedSPs_LHCP5, dtype: Int16}
+  l1_low_quality: {var: QualityFlag, dtype: boolean, missing: [4294967295]}
+  ssm_quality: {var: SSMQuality, dtype: UInt32, missing: [4294967295]}
+optional: []
+bits:
+  ssm_quality:
+    q_any: 0
+    q_std_l1_lhcp: 1
+    q_std_l1_rhcp: 2
+    q_std_l5_lhcp: 3
+    q_snr_l1_lhcp: 4
+    q_snr_l1_rhcp: 5
+    q_snr_l5_lhcp: 6
+    q_high_elevation: 7
+    q_high_slope: 8
+    q_peak_distance: 9
+    q_clip_min: 10
+    q_clip_max: 11
+    alg_single_pol: 12
+    alg_dual_pol: 13
+    alg_dual_freq: 14
+    aux_modis: 15
+    aux_no_dynamic: 16
+    q_high_coherence: 17
+warnings: []
+version_attr: L3_ProcessorVersion
+l1_version_attrs: [L1Merge_ProcessorVersion]
+sat_attrs: [NameOfSatellites]
+time_attrs: [FirstTimeStamp, LastTimeStamp]
+granule_attrs: [L3_ProcessorName, L3_ProcessorVersion, L3_ProcessorCreator, L1Merge_ProcessorVersion,
+                L1a_ProcessorVersion, L1b_ProcessorVersion, L1B_CX_ProcessorVersion, L1B_CC_ProcessorVersion,
+                L1B_PX_ProcessorVersion, NameOfSatellites, GridResolution, TimeResolution, FirstTimeStamp,
+                LastTimeStamp, ProductCreationTime]

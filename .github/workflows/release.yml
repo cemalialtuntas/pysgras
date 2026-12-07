@@ -1,0 +1,112 @@
+name: Release
+
+# A tag vX.Y.Z publishes the package on PyPI and opens the GitHub release with the PDF manual.
+# Started by hand (workflow_dispatch) it publishes on TestPyPI only, as a rehearsal.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[all,dev,docs]" build twine
+      - name: Tag matches the package version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version=$(python -c "import pysgras; print(pysgras.__version__)")
+          test "v$version" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME, package $version"; exit 1; }
+      - name: Test
+        run: pytest
+      - name: Build the package
+        run: |
+          python -m build
+          python -m twine check dist/*
+      - name: Pandoc and XeLaTeX for the PDF manual
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc texlive-xetex texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended lmodern fonts-liberation2
+      - name: Build the PDF manual
+        run: |
+          version=$(python -c "import pysgras; print(pysgras.__version__)")
+          python tools/build_manual.py --out "manual/pysgras-user-manual-$version.pdf"
+      - name: Release notes from CHANGELOG.md
+        run: |
+          python - <<'PY'
+          import re, pysgras
+          text = open("CHANGELOG.md", encoding="utf-8").read()
+          m = re.search(r"^## \[" + re.escape(pysgras.__version__) + r"\].*?$(.*?)(?=^## \[|\Z)", text, re.S | re.M)
+          open("release-notes.md", "w", encoding="utf-8").write(m.group(1).strip() if m else "See CHANGELOG.md.")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manual
+          path: |
+            manual/
+            release-notes.md
+
+  testpypi:
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: testpypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+
+  pypi:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  github-release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: pypi
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: actions/download-artifact@v4
+        with:
+          name: manual
+          path: manual/
+      - uses: softprops/action-gh-release@v2
+        with:
+          body_path: manual/release-notes.md
+          files: |
+            dist/*
+            manual/manual/*.pdf
