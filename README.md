@@ -98,5 +98,6 @@ HydroGNSS extracts is installed only after the ESA terms are accepted.
 
 ## Citation and license
 
-Please cite PySGRAS as given in `CITATION.cff`. PySGRAS is distributed under the MIT License (`LICENSE`).
-Questions and bug reports are welcome as issues of this repository.
+A paper that describes PySGRAS has been submitted to *GPS Solutions* (GPS Toolbox collection). Until it is
+published, please cite PySGRAS as given in `CITATION.cff`. PySGRAS is distributed under the MIT License
+(`LICENSE`). Questions and bug reports are welcome as issues of this repository.
