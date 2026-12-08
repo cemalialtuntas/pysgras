@@ -1,11 +1,11 @@
-"""PySGRAS: Python toolkit for spaceborne GNSS-R data analysis.
+"""PySGRAS: Python Spaceborne GNSS-R Analysis Software.
 
 HydroGNSS is the first supported mission. The core (schema, filters, gridding,
 analysis) is mission-agnostic; mission-specific access and readers live under
 ``pysgras.missions``.
 """
 
-__version__ = "0.4.0"
+__version__ = "1.0.0"
 
 from pysgras import sample  # noqa: E402
 from pysgras.io import read_points, read_schema_version, read_table, write_points, write_table  # noqa: E402

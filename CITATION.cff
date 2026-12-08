@@ -9,8 +9,8 @@ authors:
     affiliation: "Department of Geomatic Engineering, Yildiz Technical University, Istanbul, Türkiye"
 license: MIT
 repository-code: "https://github.com/cemalialtuntas/pysgras"
-version: "0.4.0"
-date-released: "2026-12-01"
+version: "1.0.0"
+date-released: "2026-12-08"
 keywords:
   - GNSS-R
   - HydroGNSS

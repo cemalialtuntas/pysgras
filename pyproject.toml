@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "pysgras"
 dynamic = ["version", "readme"]
-description = "PySGRAS: Python toolkit for spaceborne GNSS-R data analysis (HydroGNSS)"
+description = "PySGRAS: Python Spaceborne GNSS-R Analysis Software"
 license = { text = "MIT" }
 authors = [{ name = "Cemali Altuntas", email = "cemali@yildiz.edu.tr" }]
 requires-python = ">=3.10"

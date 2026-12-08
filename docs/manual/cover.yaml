@@ -1,6 +1,6 @@
 # Cover page of the PDF manual (tools/build_manual.py). The version and the date are added by the tool.
 title: PySGRAS User Manual
-subtitle: Python toolkit for spaceborne GNSS-R data analysis (HydroGNSS)
+subtitle: Python Spaceborne GNSS-R Analysis Software
 author: Cemali Altuntas
 orcid: 0000-0002-9660-6124
 affiliation:

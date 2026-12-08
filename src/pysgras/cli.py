@@ -692,7 +692,8 @@ def _granule_args(s, required: bool = False) -> None:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="pysgras", description="PySGRAS: spaceborne GNSS-R toolkit")
+    p = argparse.ArgumentParser(prog="pysgras",
+                                description="PySGRAS: Python Spaceborne GNSS-R Analysis Software")
     p.add_argument("--version", action="version", version=f"pysgras {__version__}")
     p.add_argument("-v", "--verbose", action="store_true", help="more detailed log messages")
     p.add_argument("--config", default=None, help="path to pysgras.toml")

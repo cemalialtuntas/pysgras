@@ -1,6 +1,9 @@
 # Changelog
 
-## [Unreleased]
+## [1.0.0] - 2026-12-08
+
+First public release: the repository is public, the package is installed from PyPI with
+`pip install pysgras`, the sample data archives are on Zenodo.
 
 ### Added
 - The synthetic sample archive is published on Zenodo (doi:10.5281/zenodo.24955540); `pysgras sample` downloads
@@ -115,6 +118,8 @@
 - Optional arguments are keyword-only in `read_points`, `write_points`, `read_l1`, `read_l2`, `read_l3`,
   `read_coherent`, `read_ddms`, `read_remote_ddms`, `run_extract`, `run_index`, `run_product_extract`,
   `reference.smap.fetch`, `grid_map`, `tracks` and `ddm_map` (the leading arguments stay positional).
+- The full name, Python Spaceborne GNSS-R Analysis Software, is used everywhere as the short description: cover
+  of the PDF manual, package summary on PyPI, web manual, help text of the `pysgras` command.
 
 ### Removed
 - `docs/roadmap.md` (internal planning notes) left the repository.

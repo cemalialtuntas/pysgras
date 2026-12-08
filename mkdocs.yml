@@ -1,5 +1,5 @@
 site_name: PySGRAS User Manual
-site_description: Python toolkit for spaceborne GNSS-R data analysis (HydroGNSS)
+site_description: Python Spaceborne GNSS-R Analysis Software
 site_author: Cemali Altuntas
 repo_url: https://github.com/cemalialtuntas/pysgras
 copyright: Cemali Altuntas, Yildiz Technical University. Code under the MIT License.
